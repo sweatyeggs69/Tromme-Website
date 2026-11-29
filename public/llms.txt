@@ -6,26 +6,38 @@ Tromme requires iOS or iPadOS 27 or later and a Plex Media Server. It is not aff
 
 ## Features
 
-- No Plex Pass required: Works with any standard Plex account
-- New Home: The whole library on Home with the Plex profile, plus choosable and reorderable sections
-- Custom tab bar, Genres to browse and shuffle, and search on every library list
-- Artist Mixes on Home and CarPlay that change every hour
-- Lossless streaming: FLAC files play as lossless Apple Lossless (ALAC)
-- Crossfade: Free, with a length of 3, 5, 7 or 10 seconds
-- Magic Mix, stations and Infinite Mode: Endless mixes matched by style, genre and mood
-- Word-synced lyrics: Highlight word by word, saved with downloads for offline use
+### Listening
+- Lossless streaming: FLAC files play as Apple Lossless (ALAC), with format and bit depth shown on every album
+- Synced lyrics: Highlight word by word, also offline
+- Crossfade: Free, 3 to 10 seconds
+- Sound Check: Even volume from song to song
 - Offline downloads: Songs, albums, playlists or the whole library, plus Music Cache
-- Apple Music covers, artist photos and artist logos
-- Automatic metadata: Apple Music details and Last.fm moods and styles for new albums and artists
-- Share songs and albums as an image
-- Playlists grid view with more sorting, iPad sidebar, and true black or dark gray dark modes
+- CarPlay: Home, Artists, Albums and Playlists
+
+### Discovery
+- Magic Mix and stations: Endless mixes from any song, album or artist, matched by style and mood
+- Infinite Mode: Keeps the queue going with similar music
+- Artist Mixes: Fresh artist stations on Home and CarPlay, every hour
+
+### Library
+- Customizable Home sections and tab bar
+- Shuffle any genre, playlists in a grid or list, and search on every list
+- Apple Music album covers, artist photos and artist logos
+- Automatic details: Apple Music details and Last.fm moods and styles for new albums and artists
+- Edit tags, record labels and artwork in the app
+- Share cards: Share songs and albums as an image with artwork or lyrics
+
+### More
+- No Plex Pass required: Works with any Plex account
 - Plex Home users with PIN support, each with their own settings
-- Concerts on artist pages, tag and artwork editing, and Siri ("Play Abbey Road in Tromme")
-- Album details, Sound Check, cellular-aware transcoding and CarPlay
+- Siri ("Play Abbey Road in Tromme")
+- iPad sidebar layout
+- True black or dark gray dark mode
+- Upcoming concerts on artist pages
 
 ## Tromme Plus
 
-Tromme is free to use. The optional Tromme Plus subscription adds AutoMix (smart crossfades timed from the last lyric of one song to the first of the next), Cleanup Library (match the whole library with Apple Music), premium app icons, animated album artwork, track trim and higher bitrate downloads.
+Tromme is free to use. The optional Tromme Plus subscription adds Auto Mix (smart crossfades timed to the lyrics), Cleanup Library (match the whole library with Apple Music and Last.fm), animated album artwork, track trim, smaller downloads (max bitrate) and premium app icons.
 
 ## Pages
 

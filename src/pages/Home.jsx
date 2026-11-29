@@ -1,32 +1,48 @@
 import React, { useEffect, useRef } from 'react';
 import Layout, { APP_STORE_URL } from '../components/Layout.jsx';
 
-const features = [
-  { title: 'No Plex Pass required', desc: 'Works with any standard Plex account. No subscription needed.' },
-  { title: 'New Home', desc: 'Your whole library on Home, with your Plex profile up top. Choose and reorder sections.' },
-  { title: 'Custom tab bar', desc: 'Pick and reorder your tabs in Settings.' },
-  { title: 'Genres', desc: 'Browse and shuffle any genre.' },
-  { title: 'Artist Mixes', desc: 'Fresh artist stations on Home and CarPlay that change every hour.' },
-  { title: 'Lossless streaming', desc: 'FLAC files play as lossless Apple Lossless for accurate, drift-free playback.' },
-  { title: 'Crossfade', desc: 'Blend songs together with a length of 3, 5, 7 or 10 seconds. Free for everyone.' },
-  { title: 'Magic Mix and stations', desc: 'Endless mixes from any song, album or artist, matched by style and mood.' },
-  { title: 'Infinite Mode', desc: 'Keeps the music going by extending your queue with similar artists, styles and moods.' },
-  { title: 'Word-synced lyrics', desc: 'Lyrics highlight word by word as the song plays, with line-synced fallback. Saved with downloads for offline use.' },
-  { title: 'Offline downloads', desc: 'Download songs, albums, playlists or your whole library. Music Cache keeps your next songs on device.' },
-  { title: 'Apple Music artwork', desc: 'Album covers, artist photos and artist logos from Apple Music.' },
-  { title: 'Automatic metadata', desc: 'Tag new albums and artists with Apple Music details and Last.fm moods and styles.' },
-  { title: 'Share cards', desc: 'Share songs and albums as an image with artwork or lyrics.' },
-  { title: 'Playlists grid', desc: 'A grid view for playlists, with more ways to sort.' },
-  { title: 'Search everywhere', desc: 'Search any library list, and sort Artists your way.' },
-  { title: 'Dark mode options', desc: 'Choose true black or dark gray.' },
-  { title: 'Plex Home users', desc: 'Switch users with PIN support. Each user gets their own settings.' },
-  { title: 'iPad sidebar', desc: 'A sidebar for bigger screens.' },
-  { title: 'Concerts', desc: 'See upcoming concerts on artist pages.' },
-  { title: 'Tag editing', desc: 'Edit genre, style and mood tags, record labels and artwork right from the app.' },
-  { title: 'Siri', desc: 'Say "Play Abbey Road in Tromme" to start music hands-free.' },
-  { title: 'Album details', desc: 'See album information, format, bit depth and genre on every album.' },
-  { title: 'Sound Check', desc: 'Keep audio levels consistent with automatic gain adjustments like ReplayGain.' },
-  { title: 'CarPlay', desc: 'Browse Home, Artists, Albums and Playlists in the car.' },
+const featureGroups = [
+  {
+    name: 'Listening',
+    items: [
+      { title: 'Lossless streaming', desc: 'FLAC files play as Apple Lossless. See the format and bit depth on every album.' },
+      { title: 'Synced lyrics', desc: 'Lyrics highlight word by word as the song plays, even offline.' },
+      { title: 'Crossfade', desc: 'Blend songs together over 3 to 10 seconds. Free for everyone.' },
+      { title: 'Sound Check', desc: 'Keeps volume even from song to song.' },
+      { title: 'Offline downloads', desc: 'Download songs, albums, playlists or your whole library. Music Cache keeps your next songs ready.' },
+      { title: 'CarPlay', desc: 'Home, Artists, Albums and Playlists in the car.' },
+    ],
+  },
+  {
+    name: 'Discovery',
+    items: [
+      { title: 'Magic Mix and stations', desc: 'Endless mixes from any song, album or artist, matched by style and mood.' },
+      { title: 'Infinite Mode', desc: 'Keeps your queue going with similar music.' },
+      { title: 'Artist Mixes', desc: 'Fresh artist stations on Home and CarPlay, every hour.' },
+    ],
+  },
+  {
+    name: 'Your library',
+    items: [
+      { title: 'Home your way', desc: 'Choose and reorder your Home sections and tabs.' },
+      { title: 'Browse and search', desc: 'Shuffle any genre, sort playlists in a grid or list, and search any list.' },
+      { title: 'Apple Music artwork', desc: 'Album covers, artist photos and artist logos.' },
+      { title: 'Automatic details', desc: 'New albums and artists get Apple Music details and Last.fm moods and styles.' },
+      { title: 'Editing', desc: 'Change tags, record labels and artwork right from the app.' },
+      { title: 'Share cards', desc: 'Share songs and albums as an image with artwork or lyrics.' },
+    ],
+  },
+  {
+    name: 'And more',
+    items: [
+      { title: 'No Plex Pass required', desc: 'Works with any Plex account.' },
+      { title: 'Plex Home users', desc: 'Switch users with a PIN. Everyone gets their own settings.' },
+      { title: 'Siri', desc: 'Say "Play Abbey Road in Tromme" to start music hands free.' },
+      { title: 'iPad', desc: 'A sidebar layout made for bigger screens.' },
+      { title: 'Dark mode', desc: 'Choose true black or dark gray.' },
+      { title: 'Concerts', desc: 'Upcoming shows on artist pages.' },
+    ],
+  },
 ];
 
 const heroShots = [
@@ -39,14 +55,14 @@ const showcase = [
   {
     eyebrow: 'Your library',
     title: 'Browse everything. Find anything.',
-    text: 'Your whole library on Home, with the tabs you choose. Browse genres, search any list, and see playlists in a grid.',
+    text: 'Your whole library on Home, with the tabs you choose. Browse genres, search any list, and sort playlists your way.',
     img: '/screenshots/library-portrait.png',
     alt: 'Tromme Home with library rows and Artist Mixes',
   },
   {
     eyebrow: 'Playback',
     title: 'Lossless, by default.',
-    text: 'High-fidelity streaming with ALAC transcoding for your FLAC files. Resume where you left off, and Repeat loops your whole queue.',
+    text: 'High-fidelity streaming with ALAC transcoding for your FLAC files. Pick up where you left off, and repeat one song or your whole queue.',
     img: '/screenshots/playback-portrait.png',
     alt: 'Tromme now playing screen with word-synced lyrics',
   },
@@ -147,16 +163,21 @@ export default function TrommeLanding() {
           <h2 className="font-display" style={{ fontSize: 'clamp(30px, 4vw, 44px)' }}>
             Everything you'd want.
           </h2>
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
-            {features.map((f) => (
-              <div key={f.title} style={{ borderTop: '1px solid var(--line)', paddingTop: 16 }}>
-                <h3 className="text-[18px] font-bold">{f.title}</h3>
-                <p className="text-[15px] mt-1.5" style={{ color: 'var(--ink-soft)', lineHeight: 1.55 }}>
-                  {f.desc}
-                </p>
+          {featureGroups.map((g) => (
+            <div key={g.name} className="mt-12">
+              <p className="eyebrow">{g.name}</p>
+              <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+                {g.items.map((f) => (
+                  <div key={f.title} style={{ borderTop: '1px solid var(--line)', paddingTop: 16 }}>
+                    <h3 className="text-[18px] font-bold">{f.title}</h3>
+                    <p className="text-[15px] mt-1.5" style={{ color: 'var(--ink-soft)', lineHeight: 1.55 }}>
+                      {f.desc}
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -171,10 +192,9 @@ export default function TrommeLanding() {
             Free to use. Tromme + if you want more.
           </h2>
           <p className="mt-4 text-[18px]" style={{ color: '#d8cdbf', lineHeight: 1.6 }}>
-            Everything above is free. An optional Tromme + subscription adds AutoMix, smart
-            crossfades timed from the last lyric of one song to the first of the next, plus Cleanup
-            Library to match your whole library with Apple Music, premium app icons, animated album
-            artwork, track trim and higher bitrate downloads.
+            Everything above is free. Tromme + adds Auto Mix, smart crossfades timed to the lyrics,
+            plus Cleanup Library, animated album artwork, track trim, smaller downloads and premium
+            app icons.
           </p>
         </div>
       </section>
