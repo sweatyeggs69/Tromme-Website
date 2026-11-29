@@ -90,7 +90,7 @@ export default function TrommeLanding() {
       {/* Hero */}
       <section className="px-5 pt-16 md:pt-24 text-center overflow-hidden">
         <div className="max-w-[900px] mx-auto">
-          <p className="eyebrow">Tromme for iPhone, iPad and Mac</p>
+          <p className="eyebrow">Tromme for iPhone and iPad. Mac coming soon.</p>
           <h1 className="font-display mt-4" style={{ fontSize: 'clamp(44px, 8vw, 88px)' }}>
             Your Plex music,
             <br />
@@ -193,7 +193,7 @@ export default function TrommeLanding() {
             </a>
           </p>
           <p className="text-[13px] mt-6">
-            Requires iOS/iPadOS 27 or later. A Plex Media Server is required.
+            Requires iOS/iPadOS 27 or later. A Plex Media Server is required. Mac app coming soon.
           </p>
         </div>
       </section>
