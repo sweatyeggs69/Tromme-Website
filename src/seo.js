@@ -20,6 +20,11 @@ export const pages = {
     description:
       'Live status and 30-day uptime for the services Tromme relies on: animated artwork, synced lyrics, Last.fm, Ticketmaster and Plex sign-in.',
   },
+  '/roadmap': {
+    title: 'Roadmap - Tromme Plex Music Player',
+    description:
+      "What's coming in the next Tromme update: Holiday Mixes, 8 languages, music videos, shared playlists, smoother Auto Mix and more.",
+  },
   '/privacy': {
     title: 'Privacy Policy - Tromme',
     description:
