@@ -7,7 +7,6 @@ const groups = [
     items: [
       { title: 'Holiday Mixes', desc: 'Start Magic Mix or Infinite Mode from a holiday song and the mix stays in the season.' },
       { title: '8 languages', desc: 'English (US and UK), Spanish, German, French, Canadian French, Brazilian Portuguese and Japanese.' },
-      { title: 'Music videos', desc: 'Watch music videos from your Plex library right in Now Playing.' },
       { title: 'Shared playlists', desc: 'Playlists shared with you show up next to your own.' },
       { title: 'Smoother Auto Mix', desc: 'Cleaner, more natural blends between songs with Tromme +.' },
       { title: 'Downloads stay in sync', desc: 'Downloaded playlists pick up new songs, and songs removed from your server leave your device.' },

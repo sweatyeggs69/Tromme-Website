@@ -23,7 +23,7 @@ export const pages = {
   '/roadmap': {
     title: 'Roadmap - Tromme Plex Music Player',
     description:
-      "What's coming in the next Tromme update: Holiday Mixes, 8 languages, music videos, shared playlists, smoother Auto Mix and more.",
+      "What's coming in the next Tromme update: Holiday Mixes, 8 languages, shared playlists, smoother Auto Mix and more.",
   },
   '/privacy': {
     title: 'Privacy Policy - Tromme',
