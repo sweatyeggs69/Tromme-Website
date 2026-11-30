@@ -5,6 +5,7 @@ const groups = [
   {
     name: 'In the next update',
     items: [
+      { title: 'Tromme for Mac', desc: 'Your Plex music library on your Mac.' },
       { title: 'Holiday Mixes', desc: 'Start Magic Mix or Infinite Mode from a holiday song and the mix stays in the season.' },
       { title: '8 languages', desc: 'English (US and UK), Spanish, German, French, Canadian French, Brazilian Portuguese and Japanese.' },
       { title: 'Shared playlists', desc: 'Playlists shared with you show up next to your own.' },
@@ -14,12 +15,6 @@ const groups = [
       { title: 'Better artist matching', desc: 'New artists find their Apple Music photo and details more reliably.' },
       { title: 'New Playlist button', desc: 'Make a playlist right from the Playlists page.' },
       { title: 'CarPlay shuffle', desc: 'Shuffle starts on a random song and shows when it is on.' },
-    ],
-  },
-  {
-    name: 'Coming soon',
-    items: [
-      { title: 'Tromme for Mac', desc: 'Your Plex music library on your Mac.' },
     ],
   },
 ];
