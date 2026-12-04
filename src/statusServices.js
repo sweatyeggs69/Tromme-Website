@@ -46,12 +46,6 @@ export const services = [
     ok: withLimit(upOr404),
   },
   {
-    id: 'lastfm',
-    name: 'Last.fm',
-    url: (n) => `${API}/lastfm/top-tracks?artist=${encodeURIComponent(`tromme status ${n}`)}`,
-    ok: withLimit(up200),
-  },
-  {
     id: 'ticketmaster',
     name: 'Ticketmaster',
     url: (n) => `${API}/ticketmaster/events?keyword=${encodeURIComponent(`tromme status ${n}`)}`,
