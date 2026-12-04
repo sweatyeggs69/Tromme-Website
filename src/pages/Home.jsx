@@ -27,7 +27,7 @@ const featureGroups = [
       { title: 'Home your way', desc: 'Choose and reorder your Home sections and tabs.' },
       { title: 'Browse and search', desc: 'Shuffle any genre, sort playlists in a grid or list, and search any list.' },
       { title: 'Apple Music artwork', desc: 'Album covers, artist photos and artist logos.' },
-      { title: 'Automatic details', desc: 'New albums and artists get Apple Music details and Last.fm moods and styles.' },
+      { title: 'Automatic details', desc: 'New albums and artists get Apple Music details.' },
       { title: 'Editing', desc: 'Change tags, record labels and artwork right from the app.' },
       { title: 'Share cards', desc: 'Share songs and albums as an image with artwork or lyrics.' },
     ],

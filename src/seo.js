@@ -18,12 +18,7 @@ export const pages = {
   '/status': {
     title: 'Service Status - Tromme Plex Music Player',
     description:
-      'Live status and 30-day uptime for the services Tromme relies on: animated artwork, synced lyrics, Last.fm, Ticketmaster and Plex sign-in.',
-  },
-  '/roadmap': {
-    title: 'Roadmap - Tromme Plex Music Player',
-    description:
-      "What's coming in the next Tromme update: Tromme for Mac, Holiday Mixes, 8 languages, shared playlists, smoother Auto Mix and more.",
+      'Live status and 30-day uptime for the services Tromme relies on: animated artwork, synced lyrics, Ticketmaster and Plex sign-in.',
   },
   '/privacy': {
     title: 'Privacy Policy - Tromme',

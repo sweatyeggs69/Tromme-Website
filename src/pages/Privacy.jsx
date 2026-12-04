@@ -159,7 +159,7 @@ export default function TrommePrivacy() {
                 </p>
                 <p>
                   <strong>api.tromme.app</strong> runs on Cloudflare and passes requests on
-                  to Last.fm, Ticketmaster and our artwork service. It receives the artist,
+                  to Ticketmaster and our artwork service. It receives the artist,
                   album or song names in the request and, like any website, your IP address.
                   Your IP address is used only to limit how many requests one device can
                   make, and is not stored by us. Results are cached by name so repeat
@@ -167,8 +167,9 @@ export default function TrommePrivacy() {
                 </p>
                 <p>
                   <strong>Our artwork service</strong> looks up album artwork, animated
-                  covers, album types, artist photos and artist logos in the Apple Music
-                  catalog. It receives the artist and album names, and your IP address from
+                  covers, album types, artist photos, artist logos, popular songs and
+                  similar artists in the Apple Music catalog. It receives the artist and
+                  album names, and your IP address from
                   api.tromme.app so it can apply the same per-device limit, kept in memory
                   only. It stores the artwork results it finds by artist and album name so
                   they can be reused. It does not store IP addresses or anything that
@@ -195,11 +196,6 @@ export default function TrommePrivacy() {
                   <strong>LRCLIB and lrc.red.</strong> To find lyrics, Tromme sends the song
                   title and artist name directly from your device to these lyrics services,
                   which can see your IP address.
-                </p>
-                <p>
-                  <strong>Last.fm.</strong> Popular songs, similar artists and genre or mood
-                  tags come from Last.fm through api.tromme.app. Last.fm receives only the
-                  artist or album name, and does not see your IP address.
                 </p>
                 <p>
                   <strong>Ticketmaster.</strong> When you open an artist page, Tromme looks
