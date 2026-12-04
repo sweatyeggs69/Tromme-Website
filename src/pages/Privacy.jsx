@@ -7,7 +7,7 @@ export default function TrommePrivacy() {
     <Layout>
       <DocHeader
         title="Privacy Policy"
-        intro="Tromme has no accounts, no analytics and no ads. Some features look things up online, and this page explains exactly what they send and where." updated="November 23, 2026"
+        intro="The Tromme app has no accounts, no analytics and no ads. Some features look things up online, and this page explains exactly what they send and where." updated="December 4, 2026"
       />
 
               {/* KEY POINTS CARD */}
@@ -30,7 +30,10 @@ export default function TrommePrivacy() {
               </h2>
               <div className="space-y-4">
                 <KeyPoint>
-                  No Tromme account, no analytics, no ads and no tracking.
+                  The app has no Tromme account, no analytics, no ads and no tracking.
+                </KeyPoint>
+                <KeyPoint>
+                  This website counts visits with Umami, which uses no cookies.
                 </KeyPoint>
                 <KeyPoint>
                   Your Plex sign-in is stored only on your device and is only ever sent to Plex.
@@ -132,9 +135,18 @@ export default function TrommePrivacy() {
             <Section heading="Analytics and tracking">
               <div className="tromme-body">
                 <p>
-                  Tromme does not use any analytics services, tracking pixels, advertising
-                  SDKs, or third-party data collection tools. We don't know when you open
-                  the app, what you listen to, or how you use it, and we prefer it that way.
+                  The Tromme app does not use any analytics services, tracking pixels,
+                  advertising SDKs, or third-party data collection tools. We don't know when
+                  you open the app, what you listen to, or how you use it, and we prefer it
+                  that way.
+                </p>
+                <p>
+                  This website (tromme.app) counts visits with Umami, a privacy-focused
+                  analytics tool. It uses no cookies and doesn't save your IP address with
+                  its stats. It records the page you visit, the site that sent you, your
+                  browser, operating system, device type, language and approximate
+                  location. We use it only to see how many people visit and which pages
+                  they read.
                 </p>
               </div>
             </Section>

@@ -28,7 +28,7 @@ export const pages = {
   '/privacy': {
     title: 'Privacy Policy - Tromme',
     description:
-      'Tromme has no accounts, analytics or ads. Read how the app handles your Plex sign-in, lyrics and artwork lookups, iCloud sync and purchases.',
+      'The Tromme app has no accounts, analytics or ads. Read how the app handles your Plex sign-in, lyrics and artwork lookups, iCloud sync and purchases.',
   },
   '/terms': {
     title: 'Terms of Use - Tromme',

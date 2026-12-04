@@ -116,7 +116,7 @@ export default function TrommeSupport() {
                   mood of the track you're playing.
                 </FAQ>
                 <FAQ question="Is my data private?">
-                  Yes. Tromme has no accounts, analytics or ads, and your Plex token stays
+                  Yes. The Tromme app has no accounts, analytics or ads, and your Plex token stays
                   in the iOS Keychain on your device. Lookups for lyrics, artwork and
                   concerts send only artist, album or song names. See the{' '}
                   <Link to="/privacy">Privacy Policy</Link> for details.
