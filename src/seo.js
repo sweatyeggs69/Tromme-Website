@@ -18,7 +18,7 @@ export const pages = {
   '/status': {
     title: 'Service Status - Tromme Plex Music Player',
     description:
-      'Live status and 30-day uptime for the services Tromme relies on: animated artwork, synced lyrics, Last.fm, Ticketmaster and Plex sign-in.',
+      'Live status and 30-day uptime for the services Tromme relies on: animated artwork, synced lyrics, Ticketmaster and Plex sign-in.',
   },
   '/roadmap': {
     title: 'Roadmap - Tromme Plex Music Player',

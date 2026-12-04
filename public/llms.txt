@@ -23,7 +23,7 @@ Tromme requires iOS or iPadOS 27 or later and a Plex Media Server. It is not aff
 - Customizable Home sections and tab bar
 - Shuffle any genre, playlists in a grid or list, and search on every list
 - Apple Music album covers, artist photos and artist logos
-- Automatic details: Apple Music details and Last.fm moods and styles for new albums and artists
+- Automatic details: Apple Music details for new albums and artists
 - Edit tags, record labels and artwork in the app
 - Share cards: Share songs and albums as an image with artwork or lyrics
 
@@ -37,7 +37,7 @@ Tromme requires iOS or iPadOS 27 or later and a Plex Media Server. It is not aff
 
 ## Tromme Plus
 
-Tromme is free to use. The optional Tromme Plus subscription adds Auto Mix (smart crossfades timed to the lyrics), Cleanup Library (match the whole library with Apple Music and Last.fm), animated album artwork, track trim, smaller downloads (max bitrate) and premium app icons.
+Tromme is free to use. The optional Tromme Plus subscription adds Auto Mix (smart crossfades timed to the lyrics), Cleanup Library (match the whole library with Apple Music), animated album artwork, track trim, smaller downloads (max bitrate) and premium app icons.
 
 ## Pages
 
