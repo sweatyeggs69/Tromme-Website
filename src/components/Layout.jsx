@@ -21,11 +21,11 @@ export default function Layout({ children }) {
         <div className="max-w-[1080px] mx-auto px-5 h-14 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <img
-              src="/apple-touch-icon.png"
+              src="/logo.png"
               alt=""
               width={28}
               height={28}
-              style={{ borderRadius: 7, display: 'block' }}
+              style={{ display: 'block' }}
             />
             <span className="text-[18px] font-semibold" style={{ letterSpacing: '-0.02em' }}>Tromme</span>
           </Link>
