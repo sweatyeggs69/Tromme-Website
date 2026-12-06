@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 export const APP_STORE_URL = 'https://apps.apple.com/us/app/tromme/id6762415193';
-export const WEB_APP_URL = 'https://tromme-web.bedynamic.workers.dev';
+export const WEB_APP_URL = 'https://web.tromme.app';
 
 export default function Layout({ children }) {
   return (
