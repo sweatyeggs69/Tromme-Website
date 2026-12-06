@@ -2,10 +2,18 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 export const APP_STORE_URL = 'https://apps.apple.com/us/app/tromme/id6762415193';
+export const WEB_APP_URL = 'https://web.tromme.app';
 
 export default function Layout({ children }) {
   return (
     <div className="min-h-screen flex flex-col">
+      <a
+        href={WEB_APP_URL}
+        className="block text-center text-[14px] font-medium px-5 py-2.5 hover:underline underline-offset-4"
+        style={{ background: 'var(--ink)', color: 'var(--paper)' }}
+      >
+        <span style={{ color: 'var(--orange-bright)' }}>Tromme Web Beta</span> is here. Play your Plex music in the browser.
+      </a>
       <header
         className="sticky top-0 z-40"
         style={{ borderBottom: '1px solid var(--line)', background: 'rgba(255,255,255,0.8)', backdropFilter: 'saturate(180%) blur(20px)', WebkitBackdropFilter: 'saturate(180%) blur(20px)' }}
@@ -13,15 +21,16 @@ export default function Layout({ children }) {
         <div className="max-w-[1080px] mx-auto px-5 h-14 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <img
-              src="/apple-touch-icon.png"
+              src="/logo.png"
               alt=""
               width={28}
               height={28}
-              style={{ borderRadius: 7, display: 'block' }}
+              style={{ display: 'block' }}
             />
             <span className="text-[18px] font-semibold" style={{ letterSpacing: '-0.02em' }}>Tromme</span>
           </Link>
           <nav className="flex items-center gap-6 text-[15px] font-medium" aria-label="Main">
+            <a href={WEB_APP_URL} className="hidden sm:inline hover:underline underline-offset-4">Tromme Web</a>
             <Link to="/support" className="hidden sm:inline hover:underline underline-offset-4">Support</Link>
             <a href={APP_STORE_URL} className="btn" style={{ padding: '8px 16px', fontSize: 14 }}>
               Get the app
@@ -46,6 +55,7 @@ export default function Layout({ children }) {
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium">
             <Link to="/privacy" className="hover:underline underline-offset-4">Privacy Policy</Link>
             <Link to="/terms" className="hover:underline underline-offset-4">Terms of Use</Link>
+            <a href={WEB_APP_URL} className="hover:underline underline-offset-4">Tromme Web Beta</a>
             <Link to="/support" className="hover:underline underline-offset-4">Support</Link>
             <Link to="/status" className="hover:underline underline-offset-4">Status</Link>
             <a href="mailto:support@tromme.app" className="hover:underline underline-offset-4">Contact</a>
