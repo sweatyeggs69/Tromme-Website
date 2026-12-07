@@ -7,7 +7,7 @@ export default function TrommePrivacy() {
     <Layout>
       <DocHeader
         title="Privacy Policy"
-        intro="The Tromme app has no accounts, no analytics and no ads. Some features look things up online, and this page explains exactly what they send and where." updated="December 4, 2026"
+        intro="The Tromme app has no accounts, no analytics and no ads. Some features look things up online, and this page explains exactly what they send and where." updated="December 7, 2026"
       />
 
               {/* KEY POINTS CARD */}
@@ -33,7 +33,7 @@ export default function TrommePrivacy() {
                   The app has no Tromme account, no analytics, no ads and no tracking.
                 </KeyPoint>
                 <KeyPoint>
-                  This website counts visits with Umami, which uses no cookies.
+                  This website and Tromme for Web count visits with Umami, which uses no cookies.
                 </KeyPoint>
                 <KeyPoint>
                   Your Plex sign-in is stored only on your device and is only ever sent to Plex.
@@ -147,6 +147,12 @@ export default function TrommePrivacy() {
                   browser, operating system, device type, language and approximate
                   location. We use it only to see how many people visit and which pages
                   they read.
+                </p>
+                <p>
+                  Tromme for Web (web.tromme.app) counts visits the same way, but records
+                  only that the app was opened. It does not record the pages you open inside
+                  it, and never sends your searches, your Plex sign-in or any names from
+                  your music library.
                 </p>
               </div>
             </Section>
