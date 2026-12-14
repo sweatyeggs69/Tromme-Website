@@ -14,16 +14,14 @@ export default function TrommeSupport() {
         <section className="px-5 pb-12">
           <div className="max-w-[720px] mx-auto">
             <div
-              className="rounded-[16px] p-8"
-              style={{ background: '#fff', border: '1px solid var(--line)' }}
+              className="rounded-[24px] p-8"
+              style={{ background: 'var(--card)' }}
             >
               <h2
-                className="text-[13px] mb-4"
+                className="text-[14px] mb-4"
                 style={{
-                  fontWeight: 600,
-                  letterSpacing: '0.08em',
+                  fontWeight: 500,
                   color: 'var(--ink-soft)',
-                  textTransform: 'uppercase',
                 }}
               >
                 Get in touch
@@ -35,7 +33,7 @@ export default function TrommeSupport() {
                 Email us at{' '}
                 <a
                   href="mailto:support@tromme.app"
-                  style={{ color: 'var(--orange)', textDecoration: 'none' }}
+                  style={{ color: 'var(--ink)', textDecoration: 'none' }}
                 >
                   support@tromme.app
                 </a>
@@ -54,7 +52,7 @@ export default function TrommeSupport() {
                 Feature requests go to{' '}
                 <a
                   href="mailto:feature@tromme.app"
-                  style={{ color: 'var(--orange)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                  style={{ color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
                 >
                   feature@tromme.app
                 </a>

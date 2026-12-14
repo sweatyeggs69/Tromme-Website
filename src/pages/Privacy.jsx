@@ -14,16 +14,14 @@ export default function TrommePrivacy() {
         <section className="px-5 pb-12">
           <div className="max-w-[720px] mx-auto">
             <div
-              className="rounded-[16px] p-8"
-              style={{ background: '#fff', border: '1px solid var(--line)' }}
+              className="rounded-[24px] p-8"
+              style={{ background: 'var(--card)' }}
             >
               <h2
-                className="text-[13px] mb-5"
+                className="text-[14px] mb-5"
                 style={{
-                  fontWeight: 600,
-                  letterSpacing: '0.08em',
+                  fontWeight: 500,
                   color: 'var(--ink-soft)',
-                  textTransform: 'uppercase',
                 }}
               >
                 The short version
@@ -284,7 +282,7 @@ function KeyPoint({ children }) {
     <div className="flex items-start gap-3">
       <div
         className="flex-shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full"
-        style={{ background: 'var(--orange)' }}
+        style={{ background: 'var(--ink)' }}
       />
       <div
         className="text-[16px]"
