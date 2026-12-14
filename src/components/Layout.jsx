@@ -4,6 +4,15 @@ import { Link } from 'react-router-dom';
 export const APP_STORE_URL = 'https://apps.apple.com/us/app/tromme/id6762415193';
 export const WEB_APP_URL = 'https://web.tromme.app';
 
+// Apple's official badge: use unmodified, at least 40 px tall, with clear space of a quarter of its height.
+export function AppStoreBadge({ height = 48 }) {
+  return (
+    <a href={APP_STORE_URL} className="inline-block rounded-[10px]" aria-label="Download on the App Store">
+      <img src="/badges/app-store-black.svg" alt="" height={height} width={Math.round(height * 2.9916)} style={{ display: 'block', height, width: 'auto' }} />
+    </a>
+  );
+}
+
 const footerColumns = [
   {
     title: 'Get Tromme',
