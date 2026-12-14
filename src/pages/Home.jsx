@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import Layout, { APP_STORE_URL } from '../components/Layout.jsx';
+import Layout, { APP_STORE_URL, WEB_APP_URL } from '../components/Layout.jsx';
 
 const featureGroups = [
   {
@@ -106,7 +106,7 @@ export default function TrommeLanding() {
       {/* Hero */}
       <section className="px-5 pt-16 md:pt-24 text-center overflow-hidden">
         <div className="max-w-[900px] mx-auto">
-          <p className="eyebrow">Tromme for iPhone and iPad. Mac coming soon.</p>
+          <p className="eyebrow">Tromme for iPhone, iPad and Mac.</p>
           <h1 className="font-display mt-4" style={{ fontSize: 'clamp(44px, 8vw, 88px)' }}>
             Your Plex music,
             <br />
@@ -199,6 +199,37 @@ export default function TrommeLanding() {
         </div>
       </section>
 
+      {/* Mac */}
+      <section id="mac" className="px-5 pb-20">
+        <div className="max-w-[1080px] mx-auto">
+          <h2 className="font-display" style={{ fontSize: 'clamp(30px, 4vw, 44px)' }}>
+            Get Tromme on Mac.
+          </h2>
+          <div className="mt-8 grid md:grid-cols-2 gap-5">
+            <div className="rounded-[28px] bg-white p-7 md:p-9 flex flex-col" style={{ border: '1px solid var(--line)' }}>
+              <p className="eyebrow">Mac with Apple silicon</p>
+              <h3 className="font-display mt-2 text-[28px]">The full app.</h3>
+              <p className="mt-3 text-[16px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+                Install Tromme for iPad from the Mac App Store. Everything works, including downloads and Tromme +.
+              </p>
+              <p className="mt-auto pt-7">
+                <a href={APP_STORE_URL} className="btn">View in the App Store</a>
+              </p>
+            </div>
+            <div className="rounded-[28px] bg-white p-7 md:p-9 flex flex-col" style={{ border: '1px solid var(--line)' }}>
+              <p className="eyebrow">Any Mac</p>
+              <h3 className="font-display mt-2 text-[28px]">Tromme Web Beta in your Dock.</h3>
+              <p className="mt-3 text-[16px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+                Open web.tromme.app in Safari, then choose File &gt; Add to Dock. It opens in its own window. Requires macOS Sonoma or later.
+              </p>
+              <p className="mt-auto pt-7">
+                <a href={WEB_APP_URL} className="btn btn-ghost">Open Tromme Web</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Download */}
       <section id="download" className="px-5 pb-24">
         <div
@@ -213,7 +244,7 @@ export default function TrommeLanding() {
             </a>
           </p>
           <p className="text-[13px] mt-6">
-            Requires iOS/iPadOS 27 or later. A Plex Media Server is required. Mac app coming soon.
+            Requires iOS/iPadOS 27 or later. A Plex Media Server is required.
           </p>
         </div>
       </section>
