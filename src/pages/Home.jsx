@@ -21,7 +21,7 @@ import {
   IoTabletPortraitOutline,
 } from 'react-icons/io5';
 import { Link } from 'react-router-dom';
-import Layout, { APP_STORE_URL, WEB_APP_URL } from '../components/Layout.jsx';
+import Layout, { APP_STORE_URL, AppStoreBadge, WEB_APP_URL } from '../components/Layout.jsx';
 
 const heroFan = [
   { src: '/screenshots/discover-portrait.png', alt: 'Tromme Playing Next queue' },
@@ -246,9 +246,9 @@ export default function TrommeLanding() {
         <p className="mt-6 text-[18px] mx-auto max-w-[540px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
           Lossless streaming, word-synced lyrics, crossfade and offline downloads for iPhone, iPad and Mac.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a href={APP_STORE_URL} className="btn">Download on the App Store</a>
-          <a href={WEB_APP_URL} className="btn btn-white">Try Tromme Web</a>
+        <div className="mt-8 flex flex-wrap justify-center items-center gap-3">
+          <AppStoreBadge />
+          <a href={WEB_APP_URL} className="btn btn-white !min-h-[48px]">Try Tromme Web</a>
         </div>
         <ul className="mt-14 grid grid-cols-3 max-w-[560px] mx-auto gap-4">
           {stats.map((s) => (
@@ -398,7 +398,7 @@ export default function TrommeLanding() {
               ))}
             </ul>
             <p className="mt-auto pt-10">
-              <a href={APP_STORE_URL} className="btn btn-white w-full">Download free</a>
+              <AppStoreBadge />
             </p>
           </div>
           <div className="rounded-[32px] p-8 md:p-10 flex flex-col" style={{ background: 'var(--card)' }}>
@@ -459,9 +459,9 @@ export default function TrommeLanding() {
         <img src="/logo.png" alt="" width={72} height={72} className="mx-auto block" />
         <h2 className="font-display h-section mt-6">Start listening in seconds</h2>
         <p className="mt-4 text-[18px]" style={{ color: 'var(--ink-soft)' }}>Sign in to Plex, pick your server, press play.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a href={APP_STORE_URL} className="btn">Download on the App Store</a>
-          <a href={WEB_APP_URL} className="btn btn-white">Try Tromme Web</a>
+        <div className="mt-8 flex flex-wrap justify-center items-center gap-3">
+          <AppStoreBadge />
+          <a href={WEB_APP_URL} className="btn btn-white !min-h-[48px]">Try Tromme Web</a>
         </div>
       </section>
     </Layout>
