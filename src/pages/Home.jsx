@@ -1,5 +1,50 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
+import {
+  IoAdd,
+  IoAlbumsOutline,
+  IoCarSportOutline,
+  IoCheckmark,
+  IoChatbubbleEllipsesOutline,
+  IoChevronBack,
+  IoChevronForward,
+  IoCloudDownloadOutline,
+  IoDesktopOutline,
+  IoGlobeOutline,
+  IoHeadsetOutline,
+  IoHelpCircleOutline,
+  IoImageOutline,
+  IoInfiniteOutline,
+  IoLaptopOutline,
+  IoPeopleOutline,
+  IoPhonePortraitOutline,
+  IoSparklesOutline,
+  IoTabletPortraitOutline,
+} from 'react-icons/io5';
+import { Link } from 'react-router-dom';
 import Layout, { APP_STORE_URL, WEB_APP_URL } from '../components/Layout.jsx';
+
+const heroFan = [
+  { src: '/screenshots/discover-portrait.png', alt: 'Tromme Playing Next queue' },
+  { src: '/screenshots/album-details.png', alt: 'Tromme album page' },
+  { src: '/screenshots/hero-portrait.png', alt: 'Tromme Now Playing screen' },
+  { src: '/screenshots/artist-details.png', alt: 'Tromme artist page' },
+  { src: '/screenshots/library-portrait.png', alt: 'Tromme Library and Home' },
+];
+
+const stats = [
+  { value: 'Free', label: 'No Plex Pass needed' },
+  { value: 'Lossless', label: 'FLAC plays as ALAC' },
+  { value: 'Everywhere', label: 'iPhone, iPad, Mac, web' },
+];
+
+const carousel = [
+  { kind: 'icon', icon: IoCarSportOutline, caption: 'CarPlay with Home, Artists, Albums and Playlists' },
+  { kind: 'quote', tone: 'orange', text: 'Blend one song into the next over 3 to 10 seconds.', caption: 'Crossfade, free for everyone' },
+  { kind: 'shot', src: '/screenshots/artist-details.png', alt: 'Tromme artist page', caption: 'Artist pages with top songs, discography and concerts' },
+  { kind: 'icon', icon: IoCloudDownloadOutline, caption: 'Download songs, albums, playlists or your whole library' },
+  { kind: 'quote', tone: 'dark', text: '"Play Abbey Road in Tromme"', caption: 'Start music hands free with Siri' },
+  { kind: 'icon', icon: IoPeopleOutline, caption: 'Plex Home users switch with a PIN and keep their own settings' },
+];
 
 const featureGroups = [
   {
@@ -7,10 +52,8 @@ const featureGroups = [
     items: [
       { title: 'Lossless streaming', desc: 'FLAC files play as Apple Lossless. See the format and bit depth on every album.' },
       { title: 'Synced lyrics', desc: 'Lyrics highlight word by word as the song plays, even offline.' },
-      { title: 'Crossfade', desc: 'Blend songs together over 3 to 10 seconds. Free for everyone.' },
       { title: 'Sound Check', desc: 'Keeps volume even from song to song.' },
-      { title: 'Offline downloads', desc: 'Download songs, albums, playlists or your whole library. Music Cache keeps your next songs ready.' },
-      { title: 'CarPlay', desc: 'Home, Artists, Albums and Playlists in the car.' },
+      { title: 'Music Cache', desc: 'Keeps your next songs ready, even when the signal drops.' },
     ],
   },
   {
@@ -19,6 +62,7 @@ const featureGroups = [
       { title: 'Magic Mix and stations', desc: 'Endless mixes from any song, album or artist, matched by style and mood.' },
       { title: 'Infinite Mode', desc: 'Keeps your queue going with similar music.' },
       { title: 'Artist Mixes', desc: 'Fresh artist stations on Home and CarPlay, every hour.' },
+      { title: 'Concerts', desc: 'Upcoming shows on artist pages.' },
     ],
   },
   {
@@ -26,226 +70,398 @@ const featureGroups = [
     items: [
       { title: 'Home your way', desc: 'Choose and reorder your Home sections and tabs.' },
       { title: 'Browse and search', desc: 'Shuffle any genre, sort playlists in a grid or list, and search any list.' },
-      { title: 'Apple Music artwork', desc: 'Album covers, artist photos and artist logos.' },
-      { title: 'Automatic details', desc: 'New albums and artists get Apple Music details.' },
       { title: 'Editing', desc: 'Change tags, record labels and artwork right from the app.' },
       { title: 'Share cards', desc: 'Share songs and albums as an image with artwork or lyrics.' },
     ],
   },
+];
+
+const platforms = [
   {
-    name: 'And more',
-    items: [
-      { title: 'No Plex Pass required', desc: 'Works with any Plex account.' },
-      { title: 'Plex Home users', desc: 'Switch users with a PIN. Everyone gets their own settings.' },
-      { title: 'Siri', desc: 'Say "Play Abbey Road in Tromme" to start music hands free.' },
-      { title: 'iPad', desc: 'A sidebar layout made for bigger screens.' },
-      { title: 'Dark mode', desc: 'Choose true black or dark gray.' },
-      { title: 'Concerts', desc: 'Upcoming shows on artist pages.' },
-    ],
+    icon: IoPhonePortraitOutline,
+    title: 'iPhone',
+    text: 'iOS 27 or later, with CarPlay.',
+    cta: { label: 'Get the iPhone app', href: APP_STORE_URL, primary: true },
+  },
+  {
+    icon: IoTabletPortraitOutline,
+    title: 'iPad',
+    text: 'iPadOS 27 or later, with a sidebar made for big screens.',
+    cta: { label: 'Get the iPad app', href: APP_STORE_URL },
+  },
+  {
+    icon: IoLaptopOutline,
+    title: 'Mac with Apple silicon',
+    text: 'Install Tromme for iPad from the Mac App Store. Everything works, including downloads and Tromme +.',
+    cta: { label: 'View in the App Store', href: APP_STORE_URL },
+  },
+  {
+    icon: IoGlobeOutline,
+    title: 'Any Mac or browser',
+    text: 'Tromme Web Beta runs in the browser. On a Mac, open it in Safari and choose File > Add to Dock (macOS Sonoma or later).',
+    cta: { label: 'Open Tromme Web', href: WEB_APP_URL },
   },
 ];
 
-const heroShots = [
-  { src: '/screenshots/album-details.png', alt: 'Tromme album details screen' },
-  { src: '/screenshots/hero-portrait.png', alt: 'Tromme Now Playing screen' },
-  { src: '/screenshots/artist-details.png', alt: 'Tromme artist details screen' },
+const freeFeatures = [
+  'Lossless streaming and offline downloads',
+  'Word-synced lyrics and crossfade',
+  'Magic Mix, stations and Infinite Mode',
+  'CarPlay, Siri and Plex Home users',
+  'Works with any Plex account',
 ];
 
-const showcase = [
-  {
-    eyebrow: 'Your library',
-    title: 'Browse everything. Find anything.',
-    text: 'Your whole library on Home, with the tabs you choose. Browse genres, search any list, and sort playlists your way.',
-    img: '/screenshots/library-portrait.png',
-    alt: 'Tromme Home with library rows and Artist Mixes',
-  },
-  {
-    eyebrow: 'Playback',
-    title: 'Lossless, by default.',
-    text: 'High-fidelity streaming with ALAC transcoding for your FLAC files. Pick up where you left off, and repeat one song or your whole queue.',
-    img: '/screenshots/playback-portrait.png',
-    alt: 'Tromme now playing screen with word-synced lyrics',
-  },
-  {
-    eyebrow: 'Discover',
-    title: 'The music keeps going.',
-    text: "Magic Mix, stations and Artist Mixes match music by style and mood. Infinite Mode keeps your queue flowing, and crossfade blends one song into the next.",
-    img: '/screenshots/discover-portrait.png',
-    alt: 'Tromme Playing Next queue with shuffle, repeat, and Magic Mix controls',
-  },
+const plusFeatures = [
+  { title: 'Auto Mix', desc: 'Smart crossfades timed to the lyrics' },
+  { title: 'Cleanup Library', desc: 'Fix artists and albums with Apple Music details' },
+  { title: 'Animated album artwork', desc: 'Motion covers in Now Playing' },
+  { title: 'Track trim', desc: 'Skip long intros and outros' },
+  { title: 'Smaller downloads', desc: 'Save space with compact files' },
+  { title: 'Premium app icons', desc: 'Make Tromme look your way' },
 ];
+
+const faqs = [
+  { q: 'Do I need Plex Pass?', a: 'No. Tromme works with any standard Plex account.' },
+  { q: 'What do I need to get started?', a: 'An iPhone or iPad on iOS or iPadOS 27 or later, or a Mac with Apple silicon, and a Plex Media Server you can sign in to.' },
+  { q: 'Does Tromme support FLAC?', a: 'Yes. FLAC files on your server play as lossless Apple Lossless (ALAC).' },
+  { q: 'Is CarPlay supported?', a: 'Yes. Tromme supports CarPlay with Home, Artists, Albums and Playlists.' },
+  { q: 'What is Magic Mix?', a: 'An endless mix matched to the style and mood of whatever you start it from.' },
+  { q: 'Is my data private?', a: 'Yes. The Tromme app has no accounts, analytics or ads, and your Plex token stays in the Keychain on your device.', link: { to: '/privacy', label: 'Privacy Policy' } },
+  { q: 'Why can\'t Tromme see my server?', a: 'Make sure your device can reach your Plex Media Server. Away from home, remote access must be on for the server.', link: { to: '/support', label: 'More help' } },
+];
+
+function Eyebrow({ icon: Icon, children, center }) {
+  return (
+    <p className={`eyebrow ${center ? 'justify-center w-full' : ''}`}>
+      <span className="eyebrow-icon" aria-hidden="true"><Icon /></span>
+      {children}
+    </p>
+  );
+}
+
+function HeroFan() {
+  return (
+    <div className="relative mx-auto h-[300px] sm:h-[420px] md:h-[500px] w-full max-w-[900px]">
+      {heroFan.map((s, i) => {
+        const o = i - 2;
+        const d = Math.abs(o);
+        return (
+          <img
+            key={s.src}
+            src={s.src}
+            alt={s.alt}
+            className={`absolute left-1/2 bottom-0 w-[150px] sm:w-[190px] md:w-[230px] ${d === 2 ? 'hidden sm:block' : ''}`}
+            style={{
+              transform: `translateX(calc(-50% + ${o * 62}%)) rotate(${o * 5}deg) scale(${1 - d * 0.1})`,
+              transformOrigin: '50% 100%',
+              zIndex: 10 - d,
+              filter: d ? 'drop-shadow(0 12px 24px rgba(0,0,0,0.12))' : 'drop-shadow(0 20px 40px rgba(0,0,0,0.18))',
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function CarouselCard({ item }) {
+  let visual;
+  if (item.kind === 'icon') {
+    const Icon = item.icon;
+    visual = (
+      <div className="panel h-full flex items-center justify-center" style={{ borderRadius: 28 }}>
+        <span className="flex items-center justify-center w-24 h-24 rounded-[28px] bg-white text-[44px]" style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)' }}>
+          <Icon aria-hidden="true" />
+        </span>
+      </div>
+    );
+  } else if (item.kind === 'quote') {
+    const dark = item.tone === 'dark';
+    visual = (
+      <div
+        className="h-full flex items-center p-8"
+        style={{ borderRadius: 28, background: dark ? '#141414' : 'linear-gradient(160deg, #f6865a, #e8551f)', color: '#fff' }}
+      >
+        <p className="font-display text-[28px]" style={{ lineHeight: 1.2, letterSpacing: '-0.02em' }}>{item.text}</p>
+      </div>
+    );
+  } else {
+    visual = (
+      <div className="panel h-full relative" style={{ borderRadius: 28, background: 'linear-gradient(180deg, #3a3330, #8a7a70)' }}>
+        <img src={item.src} alt={item.alt} className="absolute left-1/2 -translate-x-1/2 top-6 w-[62%]" />
+      </div>
+    );
+  }
+  return (
+    <li className="flex-shrink-0 w-[280px] sm:w-[320px]">
+      <div className="h-[300px] sm:h-[340px]">{visual}</div>
+      <p className="mt-4 text-[16px] pr-4" style={{ lineHeight: 1.45 }}>{item.caption}</p>
+    </li>
+  );
+}
+
+function FeatureCarousel() {
+  const ref = useRef(null);
+  const scroll = (dir) => {
+    const el = ref.current;
+    if (el) el.scrollBy({ left: dir * 340, behavior: 'smooth' });
+  };
+  return (
+    <>
+      <ul
+        ref={ref}
+        className="carousel mt-10 flex gap-5 overflow-x-auto px-5"
+        style={{ paddingInline: 'max(20px, calc((100vw - 1140px) / 2))', scrollPaddingInline: 'max(20px, calc((100vw - 1140px) / 2))' }}
+      >
+        {carousel.map((item) => (
+          <CarouselCard key={item.caption} item={item} />
+        ))}
+      </ul>
+      <div className="max-w-[1180px] mx-auto px-5 mt-8 flex items-center justify-between">
+        <a href="#all" className="btn btn-white">See every feature</a>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => scroll(-1)} aria-label="Previous" className="btn btn-white !px-0 w-11">
+            <IoChevronBack aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => scroll(1)} aria-label="Next" className="btn btn-white !px-0 w-11">
+            <IoChevronForward aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}
 
 export default function TrommeLanding() {
-  const shotsRef = useRef(null);
-
-  // Always start the phone carousel on the middle screenshot.
-  useEffect(() => {
-    const el = shotsRef.current;
-    if (!el) return undefined;
-    const center = () => {
-      const middle = el.children[1];
-      if (!middle) return;
-      const left = middle.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
-      el.scrollLeft = left - (el.clientWidth - middle.clientWidth) / 2;
-    };
-    center();
-    const raf = requestAnimationFrame(center);
-    const timeout = setTimeout(center, 150);
-    window.addEventListener('pageshow', center);
-    window.addEventListener('load', center);
-    return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(timeout);
-      window.removeEventListener('pageshow', center);
-      window.removeEventListener('load', center);
-    };
-  }, []);
-
   return (
     <Layout>
       {/* Hero */}
-      <section className="px-5 pt-16 md:pt-24 text-center overflow-hidden">
-        <div className="max-w-[900px] mx-auto">
-          <p className="eyebrow">Tromme for iPhone, iPad and Mac.</p>
-          <h1 className="font-display mt-4" style={{ fontSize: 'clamp(44px, 8vw, 88px)' }}>
-            Your Plex music,
-            <br />
-            <span style={{ background: 'linear-gradient(90deg, var(--orange-bright), #e8421f)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
-              played your way.
-            </span>
-          </h1>
-          <p className="mt-6 text-[20px] mx-auto max-w-[620px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
-            Lossless streaming, word-synced lyrics, crossfade and offline downloads. Free to use, and no Plex Pass required.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={APP_STORE_URL} className="btn">Download on the App Store</a>
-            <a href="#features" className="btn btn-ghost">Explore features</a>
+      <section className="px-5 pt-12 md:pt-16 text-center overflow-hidden">
+        <HeroFan />
+        <h1 className="font-display h-hero mt-10 mx-auto max-w-[760px]">
+          Your Plex music,
+          <br />
+          played your way
+        </h1>
+        <p className="mt-6 text-[18px] mx-auto max-w-[540px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+          Lossless streaming, word-synced lyrics, crossfade and offline downloads for iPhone, iPad and Mac.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href={APP_STORE_URL} className="btn">Download on the App Store</a>
+          <a href={WEB_APP_URL} className="btn btn-white">Try Tromme Web</a>
+        </div>
+        <ul className="mt-14 grid grid-cols-3 max-w-[560px] mx-auto gap-4">
+          {stats.map((s) => (
+            <li key={s.value}>
+              <p className="text-[18px] sm:text-[20px] font-medium">{s.value}</p>
+              <p className="text-[13px] sm:text-[14px]" style={{ color: 'var(--ink-soft)' }}>{s.label}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Two panels */}
+      <section id="features" className="px-5 pt-24 scroll-mt-20">
+        <div className="max-w-[1180px] mx-auto grid md:grid-cols-2 gap-x-5 gap-y-14">
+          <div>
+            <div className="panel h-[440px] md:h-[520px] relative" style={{ background: 'linear-gradient(180deg, #f3f1ef, #e9e4df)' }}>
+              <img src="/screenshots/library-portrait.png" alt="Tromme Library with Artist Mixes" className="absolute left-1/2 -translate-x-1/2 top-10 w-[56%] max-w-[270px]" />
+            </div>
+            <div className="mt-6 px-2">
+              <h2 className="font-display h-card">Your whole library, your way</h2>
+              <p className="mt-2 text-[16px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+                Pick the tabs and Home sections you want. Browse genres, search any list, and sort playlists in a grid or list.
+              </p>
+            </div>
           </div>
-        </div>
-        <div ref={shotsRef} className="hero-shots md:hidden mt-14 -mx-5 flex overflow-x-auto snap-x snap-mandatory gap-3" style={{ scrollbarWidth: 'none', paddingInline: 'calc(50% - 130px)', scrollPaddingInline: 'calc(50% - 130px)' }}>
-          {heroShots.map((h) => (
-            <img key={h.src} src={h.src} alt={h.alt} className="snap-center flex-shrink-0 block" style={{ width: 260 }} />
-          ))}
-        </div>
-        <div className="hidden md:flex mt-14 mx-auto items-center justify-center gap-6">
-          {heroShots.map((h, i) => (
-            <img key={h.src} src={h.src} alt={h.alt} className="block" style={{ width: i === 1 ? 360 : 280 }} />
-          ))}
+          <div>
+            <div className="panel h-[440px] md:h-[520px] relative" style={{ background: 'linear-gradient(180deg, #4a3f38, #a08878)' }}>
+              <img src="/screenshots/discover-portrait.png" alt="Tromme Playing Next queue with Magic Mix" className="absolute left-1/2 -translate-x-1/2 top-10 w-[56%] max-w-[270px]" />
+            </div>
+            <div className="mt-6 px-2">
+              <h2 className="font-display h-card">The music keeps going</h2>
+              <p className="mt-2 text-[16px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+                Magic Mix, stations and Artist Mixes match music by style and mood. Infinite Mode keeps the queue flowing.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Bento */}
-      <section id="features" className="px-5 py-20" style={{ background: 'var(--paper-deep)' }}>
-        <div className="max-w-[1080px] mx-auto">
-          <h2 className="font-display text-center" style={{ fontSize: 'clamp(32px, 5vw, 56px)' }}>
-            Built for how you listen.
-          </h2>
+      {/* Lyrics */}
+      <section className="px-5 pt-32 text-center">
+        <Eyebrow icon={IoChatbubbleEllipsesOutline} center>Synced lyrics</Eyebrow>
+        <h2 className="font-display h-section mt-4 mx-auto max-w-[620px]">Every word, right on time</h2>
+        <p className="mt-4 text-[18px] mx-auto max-w-[520px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+          Lyrics highlight word by word as the song plays, even offline.
+        </p>
+        <div
+          className="panel mt-12 mx-auto max-w-[1180px] h-[420px] md:h-[560px] relative"
+          style={{ background: 'radial-gradient(120% 90% at 50% 0%, #f6a27a 0%, #e8551f 45%, #6b2410 100%)' }}
+        >
+          <img src="/screenshots/playback-portrait.png" alt="Tromme Now Playing with word-synced lyrics" className="absolute left-1/2 top-10 w-[42%] sm:w-[30%] md:w-[24%] max-w-[300px]" style={{ transform: 'translateX(-108%) rotate(-4deg)' }} />
+          <img src="/screenshots/hero-portrait.png" alt="Tromme Now Playing with album artwork" className="absolute left-1/2 top-16 w-[42%] sm:w-[30%] md:w-[24%] max-w-[300px]" style={{ transform: 'translateX(8%) rotate(4deg)' }} />
+        </div>
+      </section>
+
+      {/* Split: artwork */}
+      <section className="px-5 pt-32">
+        <div className="max-w-[1180px] mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+          <div className="panel h-[420px] md:h-[520px] relative" style={{ background: '#cfe0f0' }}>
+            <img src="/screenshots/album-details.png" alt="Tromme album page with Apple Music artwork" className="absolute left-1/2 -translate-x-1/2 top-10 w-[56%] max-w-[270px]" />
+          </div>
+          <div className="md:pr-10">
+            <Eyebrow icon={IoImageOutline}>Apple Music artwork</Eyebrow>
+            <h2 className="font-display h-section mt-4">Covers and details, filled in for you</h2>
+            <p className="mt-4 text-[18px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+              Album covers, artist photos and artist logos. New albums and artists get Apple Music details as they arrive, and you can edit tags and artwork right in the app.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Carousel */}
+      <section className="pt-32">
+        <div className="max-w-[1180px] mx-auto px-5">
+          <Eyebrow icon={IoHeadsetOutline}>Built for listening</Eyebrow>
+          <h2 className="font-display h-section mt-4 max-w-[600px]">Designed for how you listen</h2>
+        </div>
+        <FeatureCarousel />
+      </section>
+
+      {/* All features */}
+      <section id="all" className="px-5 pt-32 scroll-mt-20">
+        <div className="max-w-[1180px] mx-auto">
+          <Eyebrow icon={IoAlbumsOutline}>Everything else</Eyebrow>
+          <h2 className="font-display h-section mt-4">And a lot more</h2>
           <div className="mt-12 grid md:grid-cols-3 gap-5">
-            {showcase.map((s) => (
-              <div key={s.eyebrow} className="rounded-[28px] bg-white pt-9 flex flex-col overflow-hidden" style={{ border: '1px solid var(--line)' }}>
-                <div className="px-7">
-                  <p className="eyebrow">{s.eyebrow}</p>
-                  <h3 className="font-display mt-2 text-[28px]">{s.title}</h3>
-                  <p className="mt-3 text-[16px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>{s.text}</p>
-                </div>
-                <div className="mt-auto pt-8 flex justify-center">
-                  <img src={s.img} alt={s.alt} className="block w-[72%] max-w-[260px]" />
-                </div>
+            {featureGroups.map((g) => (
+              <div key={g.name} className="card">
+                <p className="text-[14px]" style={{ color: 'var(--ink-soft)' }}>{g.name}</p>
+                <ul className="mt-5 space-y-5">
+                  {g.items.map((f) => (
+                    <li key={f.title}>
+                      <h3 className="text-[17px] font-medium">{f.title}</h3>
+                      <p className="mt-1 text-[15px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>{f.desc}</p>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Feature list */}
-      <section className="px-5 py-20">
-        <div className="max-w-[1080px] mx-auto">
-          <h2 className="font-display" style={{ fontSize: 'clamp(30px, 4vw, 44px)' }}>
-            Everything you'd want.
-          </h2>
-          {featureGroups.map((g) => (
-            <div key={g.name} className="mt-12">
-              <p className="eyebrow">{g.name}</p>
-              <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
-                {g.items.map((f) => (
-                  <div key={f.title} style={{ borderTop: '1px solid var(--line)', paddingTop: 16 }}>
-                    <h3 className="text-[18px] font-bold">{f.title}</h3>
-                    <p className="text-[15px] mt-1.5" style={{ color: 'var(--ink-soft)', lineHeight: 1.55 }}>
-                      {f.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+      {/* Platforms */}
+      <section id="mac" className="px-5 pt-32 text-center scroll-mt-20">
+        <Eyebrow icon={IoDesktopOutline} center>Available everywhere</Eyebrow>
+        <h2 className="font-display h-section mt-4 mx-auto max-w-[520px]">Get Tromme on every screen, including Mac</h2>
+        <ul className="mt-12 max-w-[1180px] mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
+          {platforms.map((p) => {
+            const Icon = p.icon;
+            return (
+              <li key={p.title} className="flex flex-col">
+                <div className="panel h-[160px] sm:h-[200px] flex items-center justify-center" style={{ borderRadius: 24 }}>
+                  <span className="flex items-center justify-center w-20 h-20 rounded-[24px] bg-white text-[38px]" style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)' }}>
+                    <Icon aria-hidden="true" />
+                  </span>
+                </div>
+                <h3 className="mt-5 px-1 text-[18px] font-medium">{p.title}</h3>
+                <p className="mt-1.5 px-1 text-[15px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>{p.text}</p>
+                <p className="mt-auto pt-5">
+                  <a href={p.cta.href} className={`btn w-full ${p.cta.primary ? '' : 'btn-white'}`}>{p.cta.label}</a>
+                </p>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
-      {/* Tromme + */}
-      <section className="px-5 pb-20">
-        <div
-          className="max-w-[1080px] mx-auto rounded-[32px] p-8 md:p-14"
-          style={{ background: 'var(--ink)', color: 'var(--paper)' }}
-        >
-          <p className="eyebrow" style={{ color: 'var(--orange-bright)' }}>Tromme +</p>
-          <h2 className="font-display mt-3" style={{ fontSize: 'clamp(30px, 4vw, 44px)' }}>
-            Free to use. Tromme + if you want more.
-          </h2>
-          <p className="mt-4 text-[18px]" style={{ color: '#d8cdbf', lineHeight: 1.6 }}>
-            Everything above is free. Tromme + adds Auto Mix, smart crossfades timed to the lyrics,
-            plus Cleanup Library, animated album artwork, track trim, smaller downloads and premium
-            app icons.
-          </p>
-        </div>
-      </section>
-
-      {/* Mac */}
-      <section id="mac" className="px-5 pb-20">
-        <div className="max-w-[1080px] mx-auto">
-          <h2 className="font-display" style={{ fontSize: 'clamp(30px, 4vw, 44px)' }}>
-            Get Tromme on Mac.
-          </h2>
-          <div className="mt-8 grid md:grid-cols-2 gap-5">
-            <div className="rounded-[28px] bg-white p-7 md:p-9 flex flex-col" style={{ border: '1px solid var(--line)' }}>
-              <p className="eyebrow">Mac with Apple silicon</p>
-              <h3 className="font-display mt-2 text-[28px]">The full app.</h3>
-              <p className="mt-3 text-[16px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
-                Install Tromme for iPad from the Mac App Store. Everything works, including downloads and Tromme +.
-              </p>
-              <p className="mt-auto pt-7">
-                <a href={APP_STORE_URL} className="btn">View in the App Store</a>
-              </p>
-            </div>
-            <div className="rounded-[28px] bg-white p-7 md:p-9 flex flex-col" style={{ border: '1px solid var(--line)' }}>
-              <p className="eyebrow">Any Mac</p>
-              <h3 className="font-display mt-2 text-[28px]">Tromme Web Beta in your Dock.</h3>
-              <p className="mt-3 text-[16px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
-                Open web.tromme.app in Safari, then choose File &gt; Add to Dock. It opens in its own window. Requires macOS Sonoma or later.
-              </p>
-              <p className="mt-auto pt-7">
-                <a href={WEB_APP_URL} className="btn btn-ghost">Open Tromme Web</a>
-              </p>
-            </div>
+      {/* Pricing */}
+      <section id="plus" className="px-5 pt-32 text-center scroll-mt-20">
+        <Eyebrow icon={IoSparklesOutline} center>Tromme +</Eyebrow>
+        <h2 className="font-display h-section mt-4 mx-auto max-w-[560px]">Free to use. Upgrade if you want more.</h2>
+        <div className="mt-12 max-w-[1000px] mx-auto grid md:grid-cols-2 gap-5 text-left">
+          <div className="rounded-[32px] bg-white p-8 md:p-10 flex flex-col" style={{ boxShadow: '0 0 0 1px var(--line)' }}>
+            <p className="text-[20px]">Free</p>
+            <p className="mt-3 flex items-baseline gap-2">
+              <span className="font-display text-[40px]">$0</span>
+              <span className="text-[15px]" style={{ color: 'var(--ink-soft)' }}>forever</span>
+            </p>
+            <hr className="my-7" style={{ borderColor: 'var(--line)' }} />
+            <ul className="space-y-4">
+              {freeFeatures.map((f) => (
+                <li key={f} className="flex gap-3 text-[16px]">
+                  <IoCheckmark className="mt-1 flex-shrink-0" aria-hidden="true" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto pt-10">
+              <a href={APP_STORE_URL} className="btn btn-white w-full">Download free</a>
+            </p>
+          </div>
+          <div className="rounded-[32px] p-8 md:p-10 flex flex-col" style={{ background: 'var(--card)' }}>
+            <p className="text-[20px]">Tromme +</p>
+            <p className="mt-3 flex items-baseline gap-2">
+              <span className="font-display text-[40px]">1 week free</span>
+              <span className="text-[15px]" style={{ color: 'var(--ink-soft)' }}>then monthly or yearly</span>
+            </p>
+            <hr className="my-7" style={{ borderColor: 'rgba(0,0,0,0.08)' }} />
+            <p className="text-[14px]" style={{ color: 'var(--ink-soft)' }}>Everything in Free, plus:</p>
+            <ul className="mt-4 space-y-4">
+              {plusFeatures.map((f) => (
+                <li key={f.title} className="flex gap-3">
+                  <IoCheckmark className="mt-1 flex-shrink-0" aria-hidden="true" />
+                  <span>
+                    <span className="block text-[16px]">{f.title}</span>
+                    <span className="block text-[14px]" style={{ color: 'var(--ink-soft)' }}>{f.desc}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto pt-10">
+              <a href={APP_STORE_URL} className="btn w-full">Try Tromme + free</a>
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Download */}
-      <section id="download" className="px-5 pb-24">
-        <div
-          className="max-w-[1080px] mx-auto rounded-[32px] px-6 py-20 text-center"
-          style={{ background: 'linear-gradient(160deg, #cf400a, #b5360a)', color: '#fff' }}
-        >
-          <h2 className="font-display" style={{ fontSize: 'clamp(36px, 5vw, 56px)' }}>Get Tromme.</h2>
-          <p className="mt-4 text-[19px]">Point it at your Plex server and you're listening in seconds.</p>
-          <p className="mt-8">
-            <a href={APP_STORE_URL} className="btn" style={{ background: '#fff', color: 'var(--ink)' }}>
-              Download on the App Store
-            </a>
-          </p>
-          <p className="text-[13px] mt-6">
-            Requires iOS/iPadOS 27 or later. A Plex Media Server is required.
-          </p>
+      {/* FAQ */}
+      <section className="px-5 pt-32">
+        <div className="max-w-[780px] mx-auto">
+          <Eyebrow icon={IoHelpCircleOutline}>Questions</Eyebrow>
+          <h2 className="font-display h-section mt-4">FAQs</h2>
+          <div className="mt-10 space-y-2">
+            {faqs.map((f) => (
+              <details key={f.q} className="faq">
+                <summary>
+                  {f.q}
+                  <IoAdd aria-hidden="true" />
+                </summary>
+                <div className="faq-body">
+                  {f.a}
+                  {f.link && (
+                    <>
+                      {' '}
+                      <Link to={f.link.to}>{f.link.label}</Link>
+                    </>
+                  )}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final call */}
+      <section className="px-5 pt-32 text-center">
+        <img src="/logo.png" alt="" width={72} height={72} className="mx-auto block" />
+        <h2 className="font-display h-section mt-6">Start listening in seconds</h2>
+        <p className="mt-4 text-[18px]" style={{ color: 'var(--ink-soft)' }}>Sign in to Plex, pick your server, press play.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href={APP_STORE_URL} className="btn">Download on the App Store</a>
+          <a href={WEB_APP_URL} className="btn btn-white">Try Tromme Web</a>
         </div>
       </section>
     </Layout>

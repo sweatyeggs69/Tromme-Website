@@ -3,11 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --paper: #ffffff;
-  --paper-deep: #f5f5f7;
-  --ink: #0b0b0f;
-  --ink-soft: #6a6a73;
-  --line: rgba(0, 0, 0, 0.08);
+  --paper: #fdfcfc;
+  --paper-deep: #f5f3f1;
+  --card: #f3f1ef;
+  --ink: #000000;
+  --ink-soft: #6b665f;
+  --line: #e5e5e5;
   --orange: #cf400a;
   --orange-bright: #f26a1b;
 }
@@ -20,7 +21,7 @@ html, body, #root {
 
 html { scroll-behavior: smooth; }
 
-:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -31,46 +32,102 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection { background: var(--orange-bright); color: #fff; }
 
+@layer components {
 .font-display {
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
+
+.h-hero { font-size: clamp(40px, 6vw, 64px); }
+.h-section { font-size: clamp(30px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -0.02em; }
+.h-card { font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; }
 
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
+  min-height: 44px;
+  padding: 0 22px;
   border-radius: 9999px;
-  font-weight: 500;
-  font-size: 15px;
-  background: var(--orange);
+  font-weight: 400;
+  font-size: 16px;
+  background: var(--ink);
   color: #fff;
   text-decoration: none;
-  transition: transform 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
 }
-.btn:hover { background: #c23a08; transform: translateY(-1px); }
-.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
-.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+.btn:hover { background: #2b2b2b; }
+.btn-ghost, .btn-white { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.04); }
+.btn-ghost:hover, .btn-white:hover { background: #f7f7f7; }
+.btn-sm { min-height: 36px; padding: 0 16px; font-size: 14px; }
 
 .eyebrow {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--orange);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.eyebrow-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+  font-size: 15px;
+}
+
+.panel {
+  background: var(--card);
+  border-radius: 32px;
+  overflow: hidden;
 }
 
 .card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  background: var(--card);
+  border-radius: 24px;
   padding: 28px;
+}
+
+.faq {
+  background: var(--card);
+  border-radius: 16px;
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 20px;
+  font-size: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { flex-shrink: 0; transition: transform 0.2s ease; }
+.faq[open] summary svg { transform: rotate(45deg); }
+.faq .faq-body { padding: 0 20px 18px; color: var(--ink-soft); line-height: 1.55; }
+.faq .faq-body a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.carousel { scrollbar-width: none; scroll-snap-type: x mandatory; }
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > * { scroll-snap-align: start; }
 }
 
 /* Long-form text on Privacy, Terms and Support */
@@ -81,13 +138,13 @@ body {
 }
 .tromme-body p { margin: 0 0 1.2em 0; }
 .tromme-body p:last-child { margin-bottom: 0; }
-.tromme-body a, .doc-link { color: var(--orange); text-decoration: underline; text-underline-offset: 3px; }
+.tromme-body a, .doc-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .tromme-body strong { color: var(--ink); font-weight: 600; }
 
 .section-heading {
   font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.015em;
   color: var(--ink);
   margin-bottom: 12px;
   padding-top: 24px;
@@ -114,5 +171,3 @@ body {
   outline-offset: 2px;
 }
 
-.shots::-webkit-scrollbar { display: none; }
-.hero-shots::-webkit-scrollbar { display: none; }

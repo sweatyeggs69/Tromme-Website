@@ -105,7 +105,7 @@ export default function Status() {
         <div className="max-w-[720px] mx-auto">
           <div
             className="rounded-[16px] p-5 mb-6 flex items-center gap-3"
-            style={{ background: '#fff', border: '1px solid var(--line)' }}
+            style={{ background: 'var(--card)' }}
             role="status"
           >
             <Dot state={summary} />
@@ -123,7 +123,7 @@ export default function Status() {
                 <div
                   key={s.id}
                   className="rounded-[16px] p-5"
-                  style={{ background: '#fff', border: '1px solid var(--line)' }}
+                  style={{ background: 'var(--card)' }}
                 >
                   <div className="flex items-center justify-between gap-4">
                     <h2 className="text-[17px]" style={{ fontWeight: 600, letterSpacing: '-0.01em' }}>
