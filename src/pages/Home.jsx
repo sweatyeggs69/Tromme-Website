@@ -384,7 +384,7 @@ export default function TrommeLanding() {
         <div className="mt-12 max-w-[1000px] mx-auto grid md:grid-cols-2 gap-5 text-left">
           <div className="rounded-[32px] bg-white p-8 md:p-10 flex flex-col" style={{ boxShadow: '0 0 0 1px var(--line)' }}>
             <p className="text-[20px]">Free</p>
-            <p className="mt-3 flex items-baseline gap-2">
+            <p className="mt-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
               <span className="font-display text-[40px]">$0</span>
               <span className="text-[15px]" style={{ color: 'var(--ink-soft)' }}>forever</span>
             </p>
@@ -403,7 +403,7 @@ export default function TrommeLanding() {
           </div>
           <div className="rounded-[32px] p-8 md:p-10 flex flex-col" style={{ background: 'var(--card)' }}>
             <p className="text-[20px]">Tromme +</p>
-            <p className="mt-3 flex items-baseline gap-2">
+            <p className="mt-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
               <span className="font-display text-[40px]">1 week free</span>
               <span className="text-[15px]" style={{ color: 'var(--ink-soft)' }}>then monthly or yearly</span>
             </p>
