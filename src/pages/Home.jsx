@@ -98,7 +98,7 @@ const platforms = [
   {
     icon: IoGlobeOutline,
     title: 'Any Mac or browser',
-    text: 'Tromme Web Beta runs in the browser. On a Mac, open it in Safari and choose File > Add to Dock (macOS Sonoma or later).',
+    text: 'Tromme Web runs in the browser. On a Mac, open it in Safari and choose File > Add to Dock (macOS Sonoma or later).',
     cta: { label: 'Open Tromme Web', href: WEB_APP_URL },
   },
 ];

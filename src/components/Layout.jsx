@@ -19,7 +19,7 @@ const footerColumns = [
     links: [
       { label: 'iPhone and iPad', href: APP_STORE_URL },
       { label: 'Mac', to: '/#mac' },
-      { label: 'Tromme Web Beta', href: WEB_APP_URL },
+      { label: 'Tromme Web', href: WEB_APP_URL },
       { label: 'Tromme +', to: '/#plus' },
     ],
   },
@@ -58,7 +58,7 @@ export default function Layout({ children }) {
         className="block text-center text-[14px] px-5 py-2.5 hover:underline underline-offset-4"
         style={{ background: 'var(--ink)', color: '#fff' }}
       >
-        Tromme Web Beta is here. Play your Plex music in the browser.
+        Tromme Web is here. Play your Plex music in the browser.
       </a>
       <header
         className="sticky top-0 z-40"
