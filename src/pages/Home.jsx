@@ -252,8 +252,8 @@ function ScreensLineup() {
           <img src="/screenshots/tv/album-details.webp" alt="Tromme album page on Apple TV" width={1600} height={900} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
         </TVFrame>
         <img
-          src="/screenshots/album-details.png"
-          alt="Tromme album page on iPhone"
+          src="/screenshots/hero-portrait.png"
+          alt="Tromme Now Playing on iPhone"
           loading="lazy"
           decoding="async"
           className="absolute right-0 bottom-0 z-10 w-[24%]"
