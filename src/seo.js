@@ -8,7 +8,7 @@ export const pages = {
   '/': {
     title: 'Tromme - Plex Music Player for iPhone & iPad',
     description:
-      'Tromme is a dedicated iPhone and iPad music player for Plex Media Server with lossless streaming, word-synced lyrics, crossfade and offline downloads. Free, no Plex Pass required.',
+      'Tromme is a dedicated iPhone, iPad and Apple TV music player for Plex Media Server with lossless streaming, word-synced lyrics, crossfade and offline downloads. Free, no Plex Pass required.',
   },
   '/support': {
     title: 'Support - Tromme Plex Music Player',
@@ -72,7 +72,7 @@ function structuredData(path, page) {
       name: SITE_NAME,
       url: `${SITE_URL}/`,
       description: page.description,
-      operatingSystem: 'iOS 27, iPadOS 27',
+      operatingSystem: 'iOS 27, iPadOS 27, tvOS 27',
       applicationCategory: 'MusicApplication',
       image: IMAGE,
       downloadUrl: 'https://apps.apple.com/us/app/tromme/id6762415193',
