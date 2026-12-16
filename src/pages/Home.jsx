@@ -35,7 +35,7 @@ const heroFan = [
 const stats = [
   { value: 'Free', label: 'No Plex Pass needed' },
   { value: 'Lossless', label: 'FLAC plays as ALAC' },
-  { value: 'Everywhere', label: 'iPhone, iPad, Mac, TV, web' },
+  { value: 'Everywhere', label: 'iPhone, iPad, Mac, web' },
 ];
 
 const tvScreens = [
@@ -109,7 +109,7 @@ const platforms = [
     icon: IoTvOutline,
     title: 'Apple TV',
     text: 'tvOS 27 or later. Sign in by scanning a QR code with your phone.',
-    cta: { label: 'Get the Apple TV app', href: APP_STORE_URL },
+    cta: { label: 'Coming soon' },
   },
   {
     icon: IoGlobeOutline,
@@ -138,8 +138,8 @@ const plusFeatures = [
 
 const faqs = [
   { q: 'Do I need Plex Pass?', a: 'No. Tromme works with any standard Plex account.' },
-  { q: 'What do I need to get started?', a: 'An iPhone or iPad on iOS or iPadOS 27 or later, a Mac with Apple silicon, or an Apple TV on tvOS 27 or later, and a Plex Media Server you can sign in to.' },
-  { q: 'Is there an Apple TV app?', a: 'Yes. Tromme for Apple TV comes with the same download. Browse, search and play your library with synced lyrics. Tromme + features are on iPhone, iPad and Mac.' },
+  { q: 'What do I need to get started?', a: 'An iPhone or iPad on iOS or iPadOS 27 or later, or a Mac with Apple silicon, and a Plex Media Server you can sign in to.' },
+  { q: 'Is there an Apple TV app?', a: 'Tromme for Apple TV is coming soon, included with the same download. Browse, search and play your library with synced lyrics. Tromme + features are on iPhone, iPad and Mac.' },
   { q: 'How do I sign in on Apple TV?', a: 'Open Tromme on your Apple TV and scan the QR code with your phone, or go to plex.tv/link and enter the code shown on the TV.' },
   { q: 'Does Tromme support FLAC?', a: 'Yes. FLAC files on your server play as lossless Apple Lossless (ALAC).' },
   { q: 'Is CarPlay supported?', a: 'Yes. Tromme supports CarPlay with Home, Artists, Albums and Playlists.' },
@@ -344,7 +344,7 @@ export default function TrommeLanding() {
           played your way
         </h1>
         <p className="mt-6 text-[18px] mx-auto max-w-[540px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
-          Lossless streaming, word-synced lyrics, crossfade and offline downloads for iPhone, iPad, Mac and Apple TV.
+          Lossless streaming, word-synced lyrics, crossfade and offline downloads for iPhone, iPad and Mac.
         </p>
         <div className="mt-8 flex flex-wrap justify-center items-center gap-3">
           <AppStoreBadge />
@@ -368,9 +368,9 @@ export default function TrommeLanding() {
           Browse, search and play from the couch, with synced lyrics and full-screen Now Playing. Sign in by scanning a QR code.
         </p>
         <AppleTVShowcase />
-        <div className="mt-10 flex justify-center">
-          <AppStoreBadge />
-        </div>
+        <p className="mt-10 flex justify-center">
+          <span className="btn btn-white pointer-events-none !min-h-[48px]" style={{ color: "var(--ink-soft)" }}>Coming soon</span>
+        </p>
       </section>
 
       {/* Two panels */}
@@ -470,7 +470,7 @@ export default function TrommeLanding() {
         <Eyebrow icon={IoDesktopOutline} center>Available everywhere</Eyebrow>
         <h2 className="font-display h-section mt-4 mx-auto max-w-[520px]">One app, every screen</h2>
         <p className="mt-4 text-[18px] mx-auto max-w-[520px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
-          One download for iPhone, iPad, Mac and Apple TV, plus Tromme Web in any browser.
+          One download for iPhone, iPad and Mac, with Apple TV coming soon, plus Tromme Web in any browser.
         </p>
         <ScreensLineup />
         <ul className="mt-14 max-w-[1180px] mx-auto grid sm:grid-cols-2 lg:grid-cols-5 gap-5 text-left">
@@ -486,7 +486,11 @@ export default function TrommeLanding() {
                 <h3 className="mt-5 px-1 text-[18px] font-medium">{p.title}</h3>
                 <p className="mt-1.5 px-1 text-[15px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>{p.text}</p>
                 <p className="mt-auto pt-5">
-                  <a href={p.cta.href} className={`btn w-full ${p.cta.primary ? '' : 'btn-white'}`}>{p.cta.label}</a>
+                  {p.cta.href ? (
+                    <a href={p.cta.href} className={`btn w-full ${p.cta.primary ? '' : 'btn-white'}`}>{p.cta.label}</a>
+                  ) : (
+                    <span className="btn btn-white w-full pointer-events-none" style={{ color: 'var(--ink-soft)' }}>{p.cta.label}</span>
+                  )}
                 </p>
               </li>
             );
