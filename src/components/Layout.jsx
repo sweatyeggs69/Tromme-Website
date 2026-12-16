@@ -19,6 +19,7 @@ const footerColumns = [
     links: [
       { label: 'iPhone and iPad', href: APP_STORE_URL },
       { label: 'Mac', to: '/#mac' },
+      { label: 'Apple TV', to: '/#apple-tv' },
       { label: 'Tromme Web', href: WEB_APP_URL },
       { label: 'Tromme +', to: '/#plus' },
     ],
@@ -73,6 +74,7 @@ export default function Layout({ children }) {
             <nav className="hidden md:flex items-center gap-1 text-[14px]" aria-label="Main">
               <Link to="/#features" className="px-3 py-2 rounded-full hover:bg-black/5">Features</Link>
               <Link to="/#mac" className="px-3 py-2 rounded-full hover:bg-black/5">Mac</Link>
+              <Link to="/#apple-tv" className="px-3 py-2 rounded-full hover:bg-black/5">Apple TV</Link>
               <Link to="/#plus" className="px-3 py-2 rounded-full hover:bg-black/5">Tromme +</Link>
               <Link to="/support" className="px-3 py-2 rounded-full hover:bg-black/5">Support</Link>
             </nav>

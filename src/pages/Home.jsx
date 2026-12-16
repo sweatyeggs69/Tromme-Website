@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   IoAdd,
   IoAlbumsOutline,
@@ -19,6 +19,7 @@ import {
   IoPhonePortraitOutline,
   IoSparklesOutline,
   IoTabletPortraitOutline,
+  IoTvOutline,
 } from 'react-icons/io5';
 import { Link } from 'react-router-dom';
 import Layout, { APP_STORE_URL, AppStoreBadge, WEB_APP_URL } from '../components/Layout.jsx';
@@ -35,6 +36,15 @@ const stats = [
   { value: 'Free', label: 'No Plex Pass needed' },
   { value: 'Lossless', label: 'FLAC plays as ALAC' },
   { value: 'Everywhere', label: 'iPhone, iPad, Mac, web' },
+];
+
+const tvScreens = [
+  { src: '/screenshots/tv/now-playing.webp', label: 'Now Playing', alt: 'Tromme for Apple TV Now Playing screen' },
+  { src: '/screenshots/tv/lyrics.webp', label: 'Lyrics', alt: 'Tromme for Apple TV with synced lyrics' },
+  { src: '/screenshots/tv/album-details.webp', label: 'Albums', alt: 'Tromme for Apple TV album page' },
+  { src: '/screenshots/tv/artist-details.webp', label: 'Artists', alt: 'Tromme for Apple TV artist page' },
+  { src: '/screenshots/tv/home.webp', label: 'Home', alt: 'Tromme for Apple TV Home with Recently Played and Recently Added' },
+  { src: '/screenshots/tv/playlists.webp', label: 'Playlists', alt: 'Tromme for Apple TV playlists' },
 ];
 
 const carousel = [
@@ -96,6 +106,12 @@ const platforms = [
     cta: { label: 'View in the App Store', href: APP_STORE_URL },
   },
   {
+    icon: IoTvOutline,
+    title: 'Apple TV',
+    text: 'tvOS 27 or later. Sign in by scanning a QR code with your phone.',
+    cta: { label: 'Coming soon' },
+  },
+  {
     icon: IoGlobeOutline,
     title: 'Any Mac or browser',
     text: 'Tromme Web runs in the browser. On a Mac, open it in Safari and choose File > Add to Dock (macOS Sonoma or later).',
@@ -123,6 +139,8 @@ const plusFeatures = [
 const faqs = [
   { q: 'Do I need Plex Pass?', a: 'No. Tromme works with any standard Plex account.' },
   { q: 'What do I need to get started?', a: 'An iPhone or iPad on iOS or iPadOS 27 or later, or a Mac with Apple silicon, and a Plex Media Server you can sign in to.' },
+  { q: 'Is there an Apple TV app?', a: 'Tromme for Apple TV is coming soon, included with the same download. Browse, search and play your library with synced lyrics. Tromme + features are on iPhone, iPad and Mac.' },
+  { q: 'How do I sign in on Apple TV?', a: 'Open Tromme on your Apple TV and scan the QR code with your phone, or go to plex.tv/link and enter the code shown on the TV.' },
   { q: 'Does Tromme support FLAC?', a: 'Yes. FLAC files on your server play as lossless Apple Lossless (ALAC).' },
   { q: 'Is CarPlay supported?', a: 'Yes. Tromme supports CarPlay with Home, Artists, Albums and Playlists.' },
   { q: 'What is Magic Mix?', a: 'An endless mix matched to the style and mood of whatever you start it from.' },
@@ -160,6 +178,88 @@ function HeroFan() {
           />
         );
       })}
+    </div>
+  );
+}
+
+function TVFrame({ children, className = '' }) {
+  return (
+    <div className={`tv ${className}`}>
+      <div className="tv-body">
+        <div className="tv-screen">{children}</div>
+      </div>
+      <div className="tv-neck" aria-hidden="true" />
+      <div className="tv-base" aria-hidden="true" />
+    </div>
+  );
+}
+
+function AppleTVShowcase() {
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(true);
+
+  useEffect(() => {
+    if (!auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = setInterval(() => setActive((i) => (i + 1) % tvScreens.length), 4000);
+    return () => clearInterval(id);
+  }, [auto]);
+
+  return (
+    <>
+      <div className="panel tv-stage mt-12 mx-auto max-w-[1180px] px-5 sm:px-12 md:px-20 pt-10 sm:pt-16 pb-8 sm:pb-12">
+        <TVFrame className="mx-auto max-w-[920px]">
+          {tvScreens.map((s, i) => (
+            <img
+              key={s.src}
+              src={s.src}
+              alt={s.alt}
+              width={1600}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              aria-hidden={i !== active}
+              className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
+              style={{ opacity: i === active ? 1 : 0 }}
+            />
+          ))}
+        </TVFrame>
+      </div>
+      <div className="mt-6 flex flex-wrap justify-center gap-2" role="group" aria-label="Apple TV screens">
+        {tvScreens.map((s, i) => (
+          <button
+            key={s.label}
+            type="button"
+            aria-pressed={i === active}
+            onClick={() => {
+              setActive(i);
+              setAuto(false);
+            }}
+            className={`btn btn-sm ${i === active ? '' : 'btn-white'}`}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function ScreensLineup() {
+  return (
+    <div className="panel mt-12 mx-auto max-w-[1180px] relative px-5 sm:px-10 pt-10 sm:pt-14 pb-6 sm:pb-10" style={{ background: 'linear-gradient(180deg, #f3f1ef, #e6dfd8)' }}>
+      <div className="relative mx-auto max-w-[860px]">
+        <TVFrame className="w-[84%]">
+          <img src="/screenshots/tv/album-details.webp" alt="Tromme album page on Apple TV" width={1600} height={900} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+        </TVFrame>
+        <img
+          src="/screenshots/hero-portrait.png"
+          alt="Tromme Now Playing on iPhone"
+          loading="lazy"
+          decoding="async"
+          className="absolute right-0 bottom-0 z-10 w-[24%]"
+          style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.25))' }}
+        />
+      </div>
     </div>
   );
 }
@@ -260,6 +360,19 @@ export default function TrommeLanding() {
         </ul>
       </section>
 
+      {/* Apple TV */}
+      <section id="apple-tv" className="px-5 pt-32 text-center scroll-mt-20">
+        <Eyebrow icon={IoTvOutline} center>Apple TV</Eyebrow>
+        <h2 className="font-display h-section mt-4 mx-auto max-w-[620px]">Your Plex music on the big screen</h2>
+        <p className="mt-4 text-[18px] mx-auto max-w-[560px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+          Browse, search and play from the couch, with synced lyrics and full-screen Now Playing. Sign in by scanning a QR code.
+        </p>
+        <AppleTVShowcase />
+        <p className="mt-10 flex justify-center">
+          <span className="btn btn-white pointer-events-none !min-h-[48px]" style={{ color: "var(--ink-soft)" }}>Coming soon</span>
+        </p>
+      </section>
+
       {/* Two panels */}
       <section id="features" className="px-5 pt-24 scroll-mt-20">
         <div className="max-w-[1180px] mx-auto grid md:grid-cols-2 gap-x-5 gap-y-14">
@@ -355,13 +468,17 @@ export default function TrommeLanding() {
       {/* Platforms */}
       <section id="mac" className="px-5 pt-32 text-center scroll-mt-20">
         <Eyebrow icon={IoDesktopOutline} center>Available everywhere</Eyebrow>
-        <h2 className="font-display h-section mt-4 mx-auto max-w-[520px]">Get Tromme on every screen, including Mac</h2>
-        <ul className="mt-12 max-w-[1180px] mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
+        <h2 className="font-display h-section mt-4 mx-auto max-w-[520px]">One app, every screen</h2>
+        <p className="mt-4 text-[18px] mx-auto max-w-[520px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>
+          One download for iPhone, iPad and Mac, with Apple TV coming soon, plus Tromme Web in any browser.
+        </p>
+        <ScreensLineup />
+        <ul className="mt-14 max-w-[1180px] mx-auto grid sm:grid-cols-2 lg:grid-cols-5 gap-5 text-left">
           {platforms.map((p) => {
             const Icon = p.icon;
             return (
               <li key={p.title} className="flex flex-col">
-                <div className="panel h-[160px] sm:h-[200px] flex items-center justify-center" style={{ borderRadius: 24 }}>
+                <div className="panel h-[160px] sm:h-[200px] lg:h-[160px] flex items-center justify-center" style={{ borderRadius: 24 }}>
                   <span className="flex items-center justify-center w-20 h-20 rounded-[24px] bg-white text-[38px]" style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.06)' }}>
                     <Icon aria-hidden="true" />
                   </span>
@@ -369,7 +486,11 @@ export default function TrommeLanding() {
                 <h3 className="mt-5 px-1 text-[18px] font-medium">{p.title}</h3>
                 <p className="mt-1.5 px-1 text-[15px]" style={{ color: 'var(--ink-soft)', lineHeight: 1.5 }}>{p.text}</p>
                 <p className="mt-auto pt-5">
-                  <a href={p.cta.href} className={`btn w-full ${p.cta.primary ? '' : 'btn-white'}`}>{p.cta.label}</a>
+                  {p.cta.href ? (
+                    <a href={p.cta.href} className={`btn w-full ${p.cta.primary ? '' : 'btn-white'}`}>{p.cta.label}</a>
+                  ) : (
+                    <span className="btn btn-white w-full pointer-events-none" style={{ color: 'var(--ink-soft)' }}>{p.cta.label}</span>
+                  )}
                 </p>
               </li>
             );
