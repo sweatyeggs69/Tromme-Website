@@ -6,7 +6,7 @@ export default function TrommeTerms() {
     <Layout>
       <DocHeader
         title="Terms of Use"
-        intro="The rules for using Tromme. By installing or using the app, you agree to these terms." updated="April 20, 2026"
+        intro="The rules for using Tromme. By installing or using the app or Tromme Web, you agree to these terms." updated="December 16, 2026"
       />
 
               {/* DETAILED TERMS */}
@@ -16,8 +16,9 @@ export default function TrommeTerms() {
             <Section heading="Acceptance of terms">
               <div className="tromme-body">
                 <p>
-                  By downloading, installing, or using Tromme (the "app"), you agree to be
-                  bound by these Terms of Use. If you do not agree, do not use the app.
+                  By downloading, installing, or using Tromme, including Tromme Web at
+                  web.tromme.app (together, the "app"), you agree to be bound by these Terms
+                  of Use. If you do not agree, do not use the app.
                 </p>
               </div>
             </Section>
@@ -74,6 +75,17 @@ export default function TrommeTerms() {
                   We do not warrant that the app will be uninterrupted, error-free, secure,
                   or compatible with any particular Plex server configuration or future
                   version of Plex Media Server.
+                </p>
+              </div>
+            </Section>
+
+            <Section heading="Tromme Web">
+              <div className="tromme-body">
+                <p>
+                  <strong>You use Tromme Web at your own risk.</strong> It runs in your
+                  browser, and browsers differ in what they support, so features may be
+                  missing, change or stop working without notice. Anything Tromme Web saves
+                  in your browser can be cleared by the browser at any time.
                 </p>
               </div>
             </Section>
