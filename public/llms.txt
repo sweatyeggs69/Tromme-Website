@@ -1,6 +1,6 @@
 # Tromme
 
-> Tromme is a dedicated music player app for Plex Media Server on iPhone and iPad, with an Apple TV app coming soon. It offers lossless streaming, word-synced lyrics, crossfade, offline downloads and CarPlay, and it works with any standard Plex account with no Plex Pass required.
+> Tromme is a dedicated music player app for Plex Media Server on iPhone and iPad. It offers lossless streaming, word-synced lyrics, crossfade, offline downloads and CarPlay, and it works with any standard Plex account with no Plex Pass required.
 
 Tromme requires iOS or iPadOS 27 or later and a Plex Media Server. It is not affiliated with Plex, Inc. Tromme does not collect, store, or transmit any personal data; the Plex token is stored in the iOS Keychain on the device.
 
@@ -32,7 +32,6 @@ Tromme requires iOS or iPadOS 27 or later and a Plex Media Server. It is not aff
 - Plex Home users with PIN support, each with their own settings
 - Siri ("Play Abbey Road in Tromme")
 - iPad sidebar layout
-- Apple TV app (coming soon): browse, search and play with synced lyrics; sign in with a QR code or plex.tv/link; Recently Played on the Top Shelf
 - True black or dark gray dark mode
 - Upcoming concerts on artist pages
 

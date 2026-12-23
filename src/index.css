@@ -125,41 +125,6 @@ body {
 .faq .faq-body { padding: 0 20px 18px; color: var(--ink-soft); line-height: 1.55; }
 .faq .faq-body a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
-.tv-stage { background: radial-gradient(120% 100% at 50% 0%, #5a4a40 0%, #2b2420 55%, #171311 100%); }
-.tv { position: relative; }
-.tv-body {
-  position: relative;
-  z-index: 1;
-  padding: clamp(6px, 1.3%, 14px);
-  border-radius: clamp(8px, 1.6%, 16px);
-  background: linear-gradient(180deg, #2a2a2c, #0c0c0d);
-  box-shadow: 0 0 0 1px #3a3a3d, inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 30px 60px -24px rgba(0, 0, 0, 0.6);
-}
-.tv-screen {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: clamp(3px, 0.5%, 6px);
-  background: #000;
-}
-.tv-neck {
-  width: 14%;
-  aspect-ratio: 5 / 1;
-  min-height: 10px;
-  margin: 0 auto;
-  background: linear-gradient(90deg, #8d8d92, #d4d4d8 50%, #8d8d92);
-  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
-}
-.tv-base {
-  width: 36%;
-  aspect-ratio: 40 / 1;
-  min-height: 5px;
-  margin: 0 auto;
-  border-radius: 9999px;
-  background: linear-gradient(180deg, #e2e2e6, #8d8d92);
-  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45);
-}
-
 .carousel { scrollbar-width: none; scroll-snap-type: x mandatory; }
 .carousel::-webkit-scrollbar { display: none; }
 .carousel > * { scroll-snap-align: start; }

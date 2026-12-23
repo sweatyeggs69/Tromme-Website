@@ -7,7 +7,7 @@ export default function TrommePrivacy() {
     <Layout>
       <DocHeader
         title="Privacy Policy"
-        intro="The Tromme app has no accounts, no analytics and no ads. Some features look things up online, and this page explains exactly what they send and where." updated="December 16, 2026"
+        intro="The Tromme app has no accounts, no analytics and no ads. Some features look things up online, and this page explains exactly what they send and where." updated="December 23, 2026"
       />
 
               {/* KEY POINTS CARD */}
@@ -74,7 +74,7 @@ export default function TrommePrivacy() {
                 <p>
                   When you sign in to Plex within Tromme, you authenticate directly with
                   Plex using Plex's own sign-in flow. Tromme receives an authentication
-                  token, which is stored in the Keychain on your device. Tromme also
+                  token, which is stored on your device in the iOS Keychain. Tromme also
                   asks plex.tv for your list of servers and, if you use Plex Home, your
                   Home users so you can switch between them.
                 </p>
@@ -84,19 +84,6 @@ export default function TrommePrivacy() {
                   can keep your play history and resume position. Plex may route this
                   connection through its own relay when a direct connection to your server
                   is not possible. This traffic never passes through servers operated by us.
-                </p>
-                <p>
-                  On Apple TV, you sign in by scanning a QR code with your phone or by
-                  entering the code shown on the TV at plex.tv/link. Either way, the
-                  sign-in happens on Plex's website, and Tromme never sees your Plex
-                  password. The Top Shelf on your Apple TV shows your recently played
-                  albums, which it loads from your Plex Media Server.
-                </p>
-                <p>
-                  The Apple TV app asks for local network access so the Tromme app on
-                  your iPhone or iPad can control what's playing. This connection stays
-                  on your own network, and only devices signed in to the same Plex server
-                  can use it.
                 </p>
                 <p>
                   If you own the Plex server, optional metadata tools can save artwork,
@@ -112,7 +99,7 @@ export default function TrommePrivacy() {
                   The following information is kept on your device and is never sent to us:
                 </p>
                 <p>
-                  <strong>Plex authentication token.</strong> Stored in the Keychain and
+                  <strong>Plex authentication token.</strong> Stored in the iOS Keychain and
                   used only to talk to Plex and your Plex Media Server.
                 </p>
                 <p>
@@ -138,7 +125,7 @@ export default function TrommePrivacy() {
                   trim markers the same across your devices. This data is stored in your
                   own iCloud account by Apple, under Apple's privacy policy. We cannot see
                   it. Your Plex sign-in is not synced. You can turn off iCloud for Tromme in
-                  your device's iCloud settings. Tromme for Apple TV doesn't use iCloud.
+                  your device's iCloud settings.
                 </p>
               </div>
             </Section>
@@ -239,7 +226,7 @@ export default function TrommePrivacy() {
                   Tromme only checks with Apple on your device whether a purchase or
                   subscription is active. We never see your payment details or Apple
                   Account. You can manage or cancel a subscription in your Apple Account
-                  settings. Tromme for Apple TV has no purchases.
+                  settings.
                 </p>
               </div>
             </Section>
