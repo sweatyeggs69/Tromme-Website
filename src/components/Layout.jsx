@@ -21,6 +21,7 @@ const footerColumns = [
       { label: 'Mac', to: '/#mac' },
       { label: 'Tromme Web', href: WEB_APP_URL },
       { label: 'Tromme +', to: '/#plus' },
+      { label: 'Tromme vs Plexamp', to: '/plexamp-alternative' },
     ],
   },
   {

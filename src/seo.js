@@ -1,5 +1,7 @@
 // Per-route head metadata. scripts/prerender.js writes these into each page's
 // static HTML, and AppRoutes keeps document.title in sync on client navigation.
+import { plexampFaqs } from './plexampFaqs.js';
+
 export const SITE_URL = 'https://tromme.app';
 export const SITE_NAME = 'Tromme';
 const IMAGE = `${SITE_URL}/screenshots/tromme-icon.png`;
@@ -29,6 +31,12 @@ export const pages = {
     title: 'Terms of Use - Tromme',
     description:
       'The terms for downloading and using Tromme, the Plex music player for iPhone and iPad, including the license, your Plex content and contact details.',
+  },
+  '/plexamp-alternative': {
+    title: 'Plexamp Alternative for iPhone: Tromme vs Plexamp',
+    description:
+      "Tromme vs Plexamp 5: design, word-synced lyrics, animated artwork, library editing, speakers and price. See what's free and what needs Plex Pass.",
+    faqs: plexampFaqs,
   },
 };
 
@@ -76,6 +84,17 @@ function structuredData(path, page) {
       applicationCategory: 'MusicApplication',
       image: IMAGE,
       downloadUrl: 'https://apps.apple.com/us/app/tromme/id6762415193',
+    });
+  }
+  if (page.faqs) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: page.faqs.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
     });
   }
   // Escape "<" so the JSON can never close the script element early.
