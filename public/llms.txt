@@ -43,6 +43,7 @@ Tromme is free to use. The optional Tromme Plus subscription adds Auto Mix (smar
 
 - [Home](https://tromme.app/): Overview, features and download link
 - [Support](https://tromme.app/support): FAQ and troubleshooting
+- [Tromme vs Plexamp](https://tromme.app/plexamp-alternative): Feature, price and device comparison
 - [Download on the App Store](https://apps.apple.com/us/app/tromme/id6762415193)
 
 ## Contact
